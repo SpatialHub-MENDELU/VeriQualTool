@@ -1,0 +1,14 @@
+{
+  "_comment": "DeepSeek V3 — the non-reasoning sibling of R1, and the control that says how much of R1's result is the reasoning rather than the base model.",
+  "_routing": "After the first run, read served_by from _run_manifest.json and pin it here, e.g. \"extra_body\": {\"provider\": {\"order\": [\"Fireworks\"], \"allow_fallbacks\": false}}. Until it is pinned, an aggregator may route two runs of the same model id to backends running different quantisations, and the two runs are not comparable.",
+  "_seed": "Advisory. Several upstream hosts ignore seed entirely; the manifest records it as advisory rather than as a determinism guarantee. Do not add provider.require_parameters to force the issue — it can leave the model with no eligible host at all.",
+  "_note": "`deepseek/deepseek-chat` is the V3 line. If the endpoint has moved to a dated id, --list-models shows what it serves now.",
+  "_max_tokens": "Above 8,192 because of two measured failures on Bologna interview03: claude-opus-5 spent all 16,384 tokens of the same cap reasoning and wrote no record, and deepseek-v4-pro did the same at 16,384 and again at 65,536. On a model that reasons before it writes, reasoning counts against this cap, so a low one is spent thinking and the interview returns nothing. The cap is a ceiling, not a charge — only tokens actually generated are billed — so raising it costs nothing on an interview that would have fitted. 65,536 is the value that coded this corpus 19 of 19 on the native Gemini path. Not a reasoning model, so it is not exposed to the failure above. Raised from 8,192 to this host's full 16,384 simply because half a cap is a truncation risk on a long coding and removing it is free.",
+  "provider": "openrouter",
+  "model": "deepseek/deepseek-chat",
+  "api_key_env": "OPENROUTER_API_KEY",
+  "max_tokens": 16384,
+  "max_continuations": 12,
+  "seed": 1,
+  "extra_body": {}
+}

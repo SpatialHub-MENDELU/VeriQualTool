@@ -1,0 +1,33 @@
+{
+  "_README": "Copy this file to study_settings.json and fill it in. Every key beginning with '_' is a comment and is ignored — they are here so the explanation sits next to the thing it explains. Nothing in this file can be guessed from your interviews: it is your research design, and the pipeline asks for it once, before anything is spent.",
+
+  "_country": "The site code that appears in every finding id and every record. One per study, uppercase by convention. If your corpus spans two countries, list both.",
+  "country": ["XX"],
+
+  "_transcript_lang": "The language(s) the interviews are actually in, as ISO codes. This is not the language the report comes out in — that is 'locale' below. Quotations are always reproduced in the source's own words whatever either is set to.",
+  "transcript_lang": ["en"],
+
+  "_groups": "The kinds of people a passage can be about. These are the buckets every count in your paper falls into, so choose them as carefully as you would choose a survey's answer options. Always keep 'unspecified' in the list: a coder with no basis to choose has to have somewhere to put the finding, or they will choose anyway. If your study has no such axis, write [] — an empty list is recorded honestly as a declared-absent axis. What is refused is a list holding only 'unspecified', because that is a column in your spreadsheet that looks like a measurement and is not.",
+  "groups": ["managers", "frontline_staff", "unspecified"],
+
+  "_time_frames": "The periods a passage can refer to — the period it is ABOUT, not the tense it is spoken in. Same rules as groups: keep 'unspecified', and use [] if the axis does not apply to your study.",
+  "time_frames": ["before_2020", "current", "future", "unspecified"],
+
+  "_level_referred": "OPTIONAL. The scale a statement refers to. Leave this key out entirely to use the generic national / regional / local / unspecified scale, which suits most studies. Set [] if the axis does not apply.",
+
+  "_id_pattern": "OPTIONAL but strongly recommended. A regular expression matching the code that marks your interviewee — ^CZ[0-9]{2}$ for CZ01, ^PL_[0-9]+$ for PL_1. Declaring it is what lets stage 0 TRUST a code it finds in a transcript. Without it the pipeline falls back to guessing from who spoke most, and an interviewer reading out a long guide wins that comparison — which would make the interviewer's words the admissible evidence for your whole corpus, with no later stage able to detect it.",
+  "id_pattern": "^XX[0-9]{2}$",
+
+  "_about": "One paragraph: what this study is about, who was interviewed and what you are trying to learn. It becomes the ROLE section of the coding prompt — it is what tells the model what it is reading, so write it for a competent stranger rather than for yourself.",
+  "about": "...",
+
+  "_title": "A short title for the study. It appears on the reports.",
+  "title": "...",
+
+  "_topic": "OPTIONAL. A short noun phrase naming the subject, used in the Results prose ('how respondents describe ...'). Defaults to the title.",
+
+  "_study_folder": "OPTIONAL. The folder your study config goes in, under studies/. Normally taken from the title — 'Zmena pracovni zateze' becomes 'zmena-pracovni-zateze' — which works for any Latin-script language. A title in Cyrillic, Greek or Chinese folds to nothing, and then you name the folder here yourself: letters, digits, '-', '_' and '.' only.",
+
+  "_locale": "OPTIONAL. The language the REPORTS are written in: 'en' or 'cs'. Quotations always stay in the source's own language. Defaults to 'en'.",
+  "locale": "en"
+}

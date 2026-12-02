@@ -1,0 +1,90 @@
+{
+  "name": "ai-impactsk-interviews",
+  "id": "https://doi.org/10.5281/zenodo.21891565",
+  "title": "Interview Dataset: Adoption and Implementation of Artificial Intelligence in Slovak Enterprises, Bilingual Qualitative Dataset (Two Waves)",
+  "description": "Bilingual (Slovak/English) qualitative dataset of 58 anonymized semi-structured interviews on AI adoption and implementation in Slovak enterprises and public organisations, collected in two waves (2025-2026). Includes verbatim and cleaned transcripts (SK + EN), an anonymized participant metadata table, a structured thematic codebook (8 categories, 24 themes), segment-level thematic coding (629 segments), the interview protocol, and a fieldwork report. Audio recordings are not shared.",
+  "version": "1.0",
+  "licenses": [
+    { "name": "CC-BY-4.0", "title": "Creative Commons Attribution 4.0 International", "path": "https://creativecommons.org/licenses/by/4.0/" }
+  ],
+  "keywords": ["artificial intelligence", "AI adoption", "AI implementation", "qualitative research", "semi-structured interviews", "SMEs", "Slovakia", "thematic analysis"],
+  "contributors": [
+    { "title": "Peter Štetka", "role": "author", "organization": "Bratislava University of Economics and Business, Faculty of Business Management" },
+    { "title": "Nora Grisáková", "role": "author", "organization": "Bratislava University of Economics and Business, Faculty of Business Management" },
+    { "title": "Andriana Baziuk", "role": "author", "email": "andriana.baziuk@euba.sk", "organization": "Bratislava University of Economics and Business, Faculty of Business Management" }
+  ],
+  "resources": [
+    {
+      "name": "participants_metadata",
+      "path": "participants_metadata.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": "participant_id",
+        "fields": [
+          { "name": "participant_id", "type": "string", "description": "Interview ID (F1.NN / F2.NN)" },
+          { "name": "wave", "type": "integer", "description": "Data-collection wave", "constraints": { "enum": [1, 2] } },
+          { "name": "sector", "type": "string", "description": "Industry / sector" },
+          { "name": "company_size", "type": "string", "description": "Organisation size", "constraints": { "enum": ["micro (<10)", "small (10-49)", "medium (50-249)", "large (250+)", "unknown"] } },
+          { "name": "respondent_type", "type": "string", "description": "Respondent category", "constraints": { "enum": ["management", "IT / technical team", "marketing / sales", "specialist", "founder / owner", "HR / administration", "other"] } },
+          { "name": "respondent_role", "type": "string", "description": "Position / role (personal name removed)" },
+          { "name": "ai_use_area", "type": "string", "description": "Area / process where AI is used" },
+          { "name": "ai_type", "type": "string", "description": "Type(s) of AI, comma-separated (multi-label): generative AI; predictive analytics; AI agents; NLP/OCR; computer vision; proprietary AI product; open-source" },
+          { "name": "involvement_level", "type": "string", "description": "Respondent involvement in AI implementation", "constraints": { "enum": ["directly implemented", "project manager", "closely informed", "user", "unclear"] } },
+          { "name": "interview_language", "type": "string", "description": "Language of the interview" },
+          { "name": "verbatim_file", "type": "string", "description": "Linked verbatim transcript (Slovak)" },
+          { "name": "verbatim_file_en", "type": "string", "description": "Linked verbatim transcript (English translation)" },
+          { "name": "clean_file", "type": "string", "description": "Linked cleaned transcript (Slovak)" },
+          { "name": "clean_file_en", "type": "string", "description": "Linked cleaned transcript (English translation)" },
+          { "name": "notes", "type": "string", "description": "Remarks" }
+        ]
+      }
+    },
+    {
+      "name": "thematic_coding",
+      "path": "thematic_coding.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          { "name": "wave", "type": "integer", "constraints": { "enum": [1, 2] } },
+          { "name": "participant_id", "type": "string", "description": "Interview ID (foreign key to participants_metadata)" },
+          { "name": "category", "type": "string", "description": "Codebook category (A-H)" },
+          { "name": "category_name", "type": "string" },
+          { "name": "theme_code", "type": "string", "description": "Theme code (e.g., A2, E1); 24 themes" },
+          { "name": "theme", "type": "string", "description": "Theme label (English)" },
+          { "name": "subtheme", "type": "string", "description": "Short sub-theme label (Slovak)" },
+          { "name": "paraphrase", "type": "string", "description": "Short paraphrase (Slovak)" },
+          { "name": "quote", "type": "string", "description": "Verbatim quote from the anonymized transcript (Slovak; may contain placeholders)" },
+          { "name": "intensity", "type": "string", "description": "Salience of the theme in the segment", "constraints": { "enum": ["low", "medium", "high"] } }
+        ],
+        "foreignKeys": [
+          { "fields": "participant_id", "reference": { "resource": "participants_metadata", "fields": "participant_id" } }
+        ]
+      }
+    },
+    {
+      "name": "codebook",
+      "path": "codebook.json",
+      "format": "json",
+      "mediatype": "application/json",
+      "description": "Machine-readable thematic codebook: 8 categories, 24 themes with operational definitions, inclusion/exclusion criteria, illustrative English quotes, frequencies, and controlled vocabularies."
+    },
+    {
+      "name": "transcripts_verbatim",
+      "path": "transcripts_verbatim/",
+      "format": "txt",
+      "description": "58 Slovak verbatim transcripts (F*_NN_verbatim.txt) + 58 English translations (F*_NN_verbatim_EN.txt), UTF-8 plain text."
+    },
+    {
+      "name": "transcripts_clean",
+      "path": "transcripts_clean/",
+      "format": "txt",
+      "description": "58 Slovak cleaned transcripts (F*_NN_clean.txt) + 58 English translations (F*_NN_clean_EN.txt), UTF-8 plain text."
+    }
+  ]
+}

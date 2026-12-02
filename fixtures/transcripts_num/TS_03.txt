@@ -1,0 +1,13 @@
+# respondent: TS_03
+
+[001] Researcher: Good morning. Do you consent to this conversation being recorded?
+
+[002] TS_03: Yes, I consent.
+
+[003] Researcher: What has changed most in the city's cycling policy?
+
+[004] TS_03: A great deal has changed, above all the network of cycle lanes was built.
+
+[005] Researcher: And what gets in the way most today?
+
+[006] TS_03: Parking at the station, because the racks are full by seven in the morning.

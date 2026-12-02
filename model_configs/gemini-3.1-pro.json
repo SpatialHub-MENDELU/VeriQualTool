@@ -1,0 +1,10 @@
+{
+  "_comment": "The path the PL and CZ corpora were coded on. Present so the baseline is a profile like every other cell, and the comparison has a same-shaped reference rather than an implicit default.",
+  "_thinking": "thinking_budget 0 asks for no thinking; pro models generally refuse, and the run falls back to dynamic and records that it did. An explicit budget is the only measured basis for byte-identical re-runs in this pipeline.",
+  "provider": "gemini",
+  "model": "gemini-3.1-pro-preview",
+  "api_key_env": "GEMINI_API_KEY",
+  "max_tokens": 65536,
+  "thinking_budget": 0,
+  "max_continuations": 6
+}

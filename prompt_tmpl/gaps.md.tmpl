@@ -1,0 +1,11 @@
+$lead
+
+$gap_list
+
+Give each listed stretch exactly one of two answers.
+
+1. Code it, if the respondent says something there that a sub-question covers. Emit it as new `finding` records in exactly the format, and under exactly the rules, you followed above: each quote lies inside that stretch and is one contiguous passage of one respondent turn, copied verbatim, never spliced together from separate places. Number each new finding on from the existing findings of its code: after `-04` comes `-05`.
+2. Dismiss it, if it holds only what the rules leave uncoded — greetings, scheduling, thanks, repairs, talk about the recording — or nothing any code covers. Emit exactly one line for it, with its own id:
+{"record_type": "gap_decision", "gap_id": "$example_id", "decision": "not_substantive"}
+
+Both answers are ordinary. A stretch is listed only because none of your quotes lies in it, and that is no reason to code it. Answer every listed stretch. Do not repeat, revise or re-emit any earlier record, and emit no `profile` record. Output JSONL only, one record per line.

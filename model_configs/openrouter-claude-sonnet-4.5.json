@@ -1,0 +1,15 @@
+{
+  "_comment": "SUBSTITUTION for Claude 3.5 Sonnet, which OpenRouter no longer serves. This is the surviving Sonnet line, and the nearest thing to the model the plan named.",
+  "_note": "top_p is null on purpose: Anthropic rejects temperature and top_p in the same request, so this profile sends temperature only. anthropic/claude-sonnet-5 is newer and cheaper ($2/$10 against $3/$15) if you would rather test the current model than the closest descendant of the one you listed.",
+  "_routing": "After the first run, read served_by from _run_manifest.json and pin it here, e.g. \"extra_body\": {\"provider\": {\"order\": [\"Fireworks\"], \"allow_fallbacks\": false}}. Until it is pinned, an aggregator may route two runs of the same model id to backends running different quantisations, and the two runs are not comparable.",
+  "_seed": "Anthropic models accept no seed — OpenRouter's catalogue lists none. Sending one has it dropped upstream while the manifest claims a 'seeded' determinism basis the run never had, so it is suppressed here and the basis reads 'temperature_only', which is true.",
+  "_max_tokens": "Above 16,384 because of two measured failures on Bologna interview03: claude-opus-5 spent all 16,384 tokens of the same cap reasoning and wrote no record, and deepseek-v4-pro did the same at 16,384 and again at 65,536. On a model that reasons before it writes, reasoning counts against this cap, so a low one is spent thinking and the interview returns nothing. The cap is a ceiling, not a charge — only tokens actually generated are billed — so raising it costs nothing on an interview that would have fitted. 65,536 is the value that coded this corpus 19 of 19 on the native Gemini path. Set to 64,000, this host's entire published cap, not 65,536: asking for more than the host allows is reported as a problem by --check-profiles and clamped at preflight, and a config should not ship in a state its own checker flags.",
+  "provider": "openrouter",
+  "model": "anthropic/claude-sonnet-4.5",
+  "api_key_env": "OPENROUTER_API_KEY",
+  "max_tokens": 64000,
+  "max_continuations": 6,
+  "seed": null,
+  "extra_body": {},
+  "top_p": null
+}

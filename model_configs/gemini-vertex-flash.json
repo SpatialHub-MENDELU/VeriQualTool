@@ -1,0 +1,17 @@
+{
+  "_comment": "Gemini Flash on the same Vertex AI project as gemini-vertex-pro.json, in the request shape Google asks for from late 2026: a thinking level instead of a budget, and no sampling parameters. Cheaper than Pro: introductory $0.75/$3.75 per million tokens in/out until 2026-12-31, $1.50/$7.50 from 2027-01-01 (ai.google.dev/gemini-api/docs/pricing, read 2026-10-07).",
+  "_thinking": "high, the level of Pro's dynamic default. Thinking is billed as output and is most of the cost; low or minimal cuts it.",
+  "_sampling": "null omits temperature and top_p; newer Gemini models reject them, and since 3.6 Flash they have had no effect.",
+  "_location": "The EU multi-region endpoint, not a single region: Google's model page lists gemini-3.8-flash for global, us and eu, and only a multi-region endpoint commits to processing inside the EU. The global endpoint is cheapest but gives no data-residency guarantee, which matters for interview transcripts. The location is in the URL itself, so VERTEX_LOCATION is not used by this config.",
+  "_setup": "VERTEX_PROJECT in api_keys.env, and `gcloud auth application-default login`.",
+  "provider": "gemini",
+  "model": "gemini-3.8-flash",
+  "auth_mode": "google_adc",
+  "base_url": "https://aiplatform.eu.rep.googleapis.com/v1/projects/$VERTEX_PROJECT/locations/eu/publishers/google",
+  "context": 1048576,
+  "max_tokens": 65536,
+  "thinking_level": "high",
+  "temperature": null,
+  "top_p": null,
+  "max_continuations": 6
+}

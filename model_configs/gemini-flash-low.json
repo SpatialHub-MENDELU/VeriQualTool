@@ -1,0 +1,13 @@
+{
+  "_comment": "Gemini 3.8 Flash on a Gemini API key, as gemini-flash.json, but thinking at level low. The cost arm: on Bologna (batch 2026-10-08) gemini-flash at level high produced 2.0M output tokens for 19 interviews, about $8.50, most of it thinking. Run it in the same batch as gemini-flash so the two are comparable.",
+  "_thinking": "low: less thinking, billed as output. If the model refuses it, the run falls back to the model default and the manifest says the requested level was refused.",
+  "_sampling": "null omits temperature and top_p; newer Gemini models reject them, and since 3.6 Flash they have had no effect.",
+  "provider": "gemini",
+  "model": "gemini-3.8-flash",
+  "api_key_env": "GEMINI_API_KEY",
+  "max_tokens": 65536,
+  "thinking_level": "low",
+  "temperature": null,
+  "top_p": null,
+  "max_continuations": 6
+}

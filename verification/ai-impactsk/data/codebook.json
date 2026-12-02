@@ -1,0 +1,328 @@
+{
+ "dataset": "AI-ImpactSK — semi-structured interviews on AI adoption in Slovak enterprises (two waves)",
+ "method": "Framework-based thematic analysis (Braun & Clarke)",
+ "n_interviews": 58,
+ "n_coded_segments": 629,
+ "categories": {
+  "A": "Context & motivation",
+  "B": "Use areas & data",
+  "C": "Technology & sourcing",
+  "D": "Implementation process",
+  "E": "Challenges",
+  "F": "Results & practices",
+  "G": "Governance & regulation",
+  "H": "Future"
+ },
+ "controlled_vocabularies": {
+  "company_size": [
+   "micro (<10)",
+   "small (10-49)",
+   "medium (50-249)",
+   "large (250+)",
+   "unknown"
+  ],
+  "respondent_type": [
+   "management",
+   "IT / technical team",
+   "marketing / sales",
+   "specialist",
+   "founder / owner",
+   "HR / administration",
+   "other"
+  ],
+  "ai_type": [
+   "generative AI",
+   "predictive analytics",
+   "AI agents",
+   "NLP/OCR",
+   "computer vision",
+   "proprietary AI product",
+   "open-source"
+  ],
+  "involvement_level": [
+   "directly implemented",
+   "project manager",
+   "closely informed",
+   "user",
+   "unclear"
+  ],
+  "intensity": [
+   "low",
+   "medium",
+   "high"
+  ],
+  "anonymization_placeholders": {
+   "[RESPONDENT]": "person name",
+   "[OSOBA] / [PERSON]": "any other named individual mentioned (not the respondent)",
+   "[SPOLOČNOSŤ] / [COMPANY]": "company name",
+   "[ANKETÁR] / [INTERVIEWER]": "interviewer",
+   "[EMAIL]": "e-mail address"
+  }
+ },
+ "themes": [
+  {
+   "category": "Context & motivation",
+   "theme_code": "A1",
+   "theme": "Trigger & initiator",
+   "operational_definition": "What set AI adoption in motion and who initiated it (individual, management, CTO/HR, external trend).",
+   "inclusion_criteria": "Mentions of: trigger/impulse, the first mover, or who initiated AI adoption",
+   "exclusion_criteria": "Excludes: general motivation without who/what started it (A2)",
+   "illustrative_quote_en": "“The natural boom with ChatGPT started it; we began to watch what it could do.”",
+   "interviews_n": 33,
+   "coverage_pct": 56.9
+  },
+  {
+   "category": "Context & motivation",
+   "theme_code": "A2",
+   "theme": "Motivation",
+   "operational_definition": "Reasons/drivers for adopting AI: market and competitive pressure, internal need, efficiency, survival.",
+   "inclusion_criteria": "Mentions of: stated motives or drivers for adopting AI",
+   "exclusion_criteria": "Excludes: concrete measurable goals (A3) or the triggering event (A1)",
+   "illustrative_quote_en": "“AI will be a necessity, not a choice. It is a question of survival.”",
+   "interviews_n": 39,
+   "coverage_pct": 67.2
+  },
+  {
+   "category": "Context & motivation",
+   "theme_code": "A3",
+   "theme": "Goals",
+   "operational_definition": "Objectives set for AI adoption, formal or informal, including KPIs or their explicit absence.",
+   "inclusion_criteria": "Mentions of: goals, targets, KPIs, or explicit lack of formal goals",
+   "exclusion_criteria": "Excludes: general motivation (A2)",
+   "illustrative_quote_en": "“We did not set goals formally; it was about qualitative improvement, without KPIs.”",
+   "interviews_n": 31,
+   "coverage_pct": 53.4
+  },
+  {
+   "category": "Use areas & data",
+   "theme_code": "B1",
+   "theme": "Application areas & processes",
+   "operational_definition": "Concrete processes, functions or areas where AI is used.",
+   "inclusion_criteria": "Mentions of: specific functions, departments or tasks where AI is applied",
+   "exclusion_criteria": "Excludes: how broadly it is used (B2) or data aspects (B3)",
+   "illustrative_quote_en": "“Primarily in software development — coding and the automation of routine processes.”",
+   "interviews_n": 49,
+   "coverage_pct": 84.5
+  },
+  {
+   "category": "Use areas & data",
+   "theme_code": "B2",
+   "theme": "Profile of use",
+   "operational_definition": "Whether AI use is individual/ad hoc or systematic/organization-wide, including adoption rate.",
+   "inclusion_criteria": "Mentions of: breadth of use, individual vs systematic, adoption rate",
+   "exclusion_criteria": "Excludes: specific application areas (B1)",
+   "illustrative_quote_en": "“It is used individually and informally, not formally embedded in processes or tools.”",
+   "interviews_n": 13,
+   "coverage_pct": 22.4
+  },
+  {
+   "category": "Use areas & data",
+   "theme_code": "B3",
+   "theme": "Data & data security",
+   "operational_definition": "Data quality, availability and protection (GDPR, on-premise, no training on company data).",
+   "inclusion_criteria": "Mentions of: data quality/silos, GDPR, confidentiality, on-premise, anonymization for AI",
+   "exclusion_criteria": "Excludes: purely technical model issues (E1)",
+   "illustrative_quote_en": "“The key is to prevent sensitive company or customer data from entering AI models.”",
+   "interviews_n": 29,
+   "coverage_pct": 50.0
+  },
+  {
+   "category": "Technology & sourcing",
+   "theme_code": "C1",
+   "theme": "AI technologies used",
+   "operational_definition": "Types of AI technologies/tools deployed (generative AI, LLMs, agents, predictive analytics, NLP/OCR, computer vision).",
+   "inclusion_criteria": "Mentions of: named AI types/tools that are used",
+   "exclusion_criteria": "Excludes: build vs buy (C2) or selection criteria (C3)",
+   "illustrative_quote_en": "“Mainly generative AI and agents — several specialized agents with a coordinating agent above them.”",
+   "interviews_n": 46,
+   "coverage_pct": 79.3
+  },
+  {
+   "category": "Technology & sourcing",
+   "theme_code": "C2",
+   "theme": "Build / buy / adapt",
+   "operational_definition": "Whether AI is built in-house, bought off-the-shelf, or adapted; proprietary AI products.",
+   "inclusion_criteria": "Mentions of: in-house development, off-the-shelf, customization, on-prem product",
+   "exclusion_criteria": "Excludes: the technology type itself (C1)",
+   "illustrative_quote_en": "“We sell a device whose neural networks we build and train ourselves.”",
+   "interviews_n": 28,
+   "coverage_pct": 48.3
+  },
+  {
+   "category": "Technology & sourcing",
+   "theme_code": "C3",
+   "theme": "Selection criteria & supplier",
+   "operational_definition": "Criteria and suppliers/partners for choosing AI solutions.",
+   "inclusion_criteria": "Mentions of: price, security, compatibility, enterprise requirements, consultants/partners",
+   "exclusion_criteria": "Excludes: the build/buy stance (C2)",
+   "illustrative_quote_en": "“We looked for enterprise solutions — critically, the LLMs must not be trained on our data.”",
+   "interviews_n": 4,
+   "coverage_pct": 6.9
+  },
+  {
+   "category": "Technology & sourcing",
+   "theme_code": "C4",
+   "theme": "Licensing & open-source",
+   "operational_definition": "Licensing model: paid vs free, open-source, open vs closed platforms.",
+   "inclusion_criteria": "Mentions of: paid licenses, open-source, closed vs open ecosystem",
+   "exclusion_criteria": "Excludes: supplier selection (C3)",
+   "illustrative_quote_en": "“A closed in-ecosystem platform lags behind the open tools available on the market.”",
+   "interviews_n": 2,
+   "coverage_pct": 3.4
+  },
+  {
+   "category": "Implementation process",
+   "theme_code": "D1",
+   "theme": "Approach & phases",
+   "operational_definition": "How implementation proceeded — piloting, phasing, idea-to-operation, proof of concept.",
+   "inclusion_criteria": "Mentions of: pilots, phased vs all-at-once, proof of concept, iterative rollout",
+   "exclusion_criteria": "Excludes: who implemented (D2) or testing specifics (D3)",
+   "illustrative_quote_en": "“The pilot phase lasted about half a year, testing tools across several teams.”",
+   "interviews_n": 41,
+   "coverage_pct": 70.7
+  },
+  {
+   "category": "Implementation process",
+   "theme_code": "D2",
+   "theme": "Teams & responsibilities",
+   "operational_definition": "Who implemented — internal teams, new roles, external partners.",
+   "inclusion_criteria": "Mentions of: internal vs external implementation, dedicated teams, new positions",
+   "exclusion_criteria": "Excludes: the rollout approach (D1)",
+   "illustrative_quote_en": "“It was an internal initiative; the solution emerged bottom-up.”",
+   "interviews_n": 30,
+   "coverage_pct": 51.7
+  },
+  {
+   "category": "Implementation process",
+   "theme_code": "D3",
+   "theme": "Testing",
+   "operational_definition": "Testing and validation of AI before/during deployment.",
+   "inclusion_criteria": "Mentions of: testing on real/synthetic data, hackathons, trials",
+   "exclusion_criteria": "Excludes: general piloting (D1)",
+   "illustrative_quote_en": "“We ran an internal one-day hackathon where teams tested selected AI tools.”",
+   "interviews_n": 5,
+   "coverage_pct": 8.6
+  },
+  {
+   "category": "Challenges",
+   "theme_code": "E1",
+   "theme": "Technical challenges",
+   "operational_definition": "Technical difficulties: hallucination, accuracy, data quality, scaling, integration.",
+   "inclusion_criteria": "Mentions of: model errors, hallucination, accuracy, performance, integration limits",
+   "exclusion_criteria": "Excludes: organizational (E2) or legal/ethical (E3) issues",
+   "illustrative_quote_en": "“The biggest problem is hallucination — generative AI answers even without correct data.”",
+   "interviews_n": 24,
+   "coverage_pct": 41.4
+  },
+  {
+   "category": "Challenges",
+   "theme_code": "E2",
+   "theme": "Organizational challenges",
+   "operational_definition": "Organizational obstacles: scale and slow coordination, managing expectations, missing institutional support.",
+   "inclusion_criteria": "Mentions of: coordination in large orgs, managing expectations, lack of guidance",
+   "exclusion_criteria": "Excludes: employee resistance (E5)",
+   "illustrative_quote_en": "“In a small firm you deploy tomorrow; aligning a thousand people is the problem.”",
+   "interviews_n": 10,
+   "coverage_pct": 17.2
+  },
+  {
+   "category": "Challenges",
+   "theme_code": "E3",
+   "theme": "Legal & ethical challenges",
+   "operational_definition": "Legal/ethical issues: regulation, liability, responsible use, ethics.",
+   "inclusion_criteria": "Mentions of: GDPR, AI Act, liability, ethics, client-imposed restrictions",
+   "exclusion_criteria": "Excludes: data security mechanics (B3)",
+   "illustrative_quote_en": "“As a highly regulated entity, the first thing is regulation — GDPR, the AI Act, banking rules.”",
+   "interviews_n": 16,
+   "coverage_pct": 27.6
+  },
+  {
+   "category": "Challenges",
+   "theme_code": "E4",
+   "theme": "Barriers (general)",
+   "operational_definition": "General or resource barriers: capital, time, scale economics, rapid obsolescence.",
+   "inclusion_criteria": "Mentions of: lack of capital/time, scale disadvantage, budget limits, fast obsolescence",
+   "exclusion_criteria": "Excludes: specific technical/organizational/legal issues (E1–E3)",
+   "illustrative_quote_en": "“Deployment costs are the same for us as for a far larger bank, which hurts the ROI.”",
+   "interviews_n": 20,
+   "coverage_pct": 34.5
+  },
+  {
+   "category": "Challenges",
+   "theme_code": "E5",
+   "theme": "Employee adoption & resistance",
+   "operational_definition": "How users/employees received AI — resistance, fear of replacement, skepticism, enthusiasm, skills gaps.",
+   "inclusion_criteria": "Mentions of: resistance, fear of replacement, skepticism, positive adoption, lack of know-how",
+   "exclusion_criteria": "Excludes: organizational coordination (E2)",
+   "illustrative_quote_en": "“Some fear AI will replace them, so they refuse to use it.”",
+   "interviews_n": 28,
+   "coverage_pct": 48.3
+  },
+  {
+   "category": "Results & practices",
+   "theme_code": "F1",
+   "theme": "Benefits",
+   "operational_definition": "Achieved benefits — time, cost, quality, capacity and productivity gains.",
+   "inclusion_criteria": "Mentions of: time/cost savings, quality, capacity, productivity, concrete improvements",
+   "exclusion_criteria": "Excludes: how success is measured (F2)",
+   "illustrative_quote_en": "“What used to take six months now takes three weeks.”",
+   "interviews_n": 39,
+   "coverage_pct": 67.2
+  },
+  {
+   "category": "Results & practices",
+   "theme_code": "F2",
+   "theme": "Success measurement & KPIs",
+   "operational_definition": "How AI success is measured, or the explicit absence of measurement.",
+   "inclusion_criteria": "Mentions of: KPIs, metrics, feedback, or explicit absence of measurement",
+   "exclusion_criteria": "Excludes: the benefits themselves (F1)",
+   "illustrative_quote_en": "“On my level it is hard to measure; I cannot always tell whether AI made me faster.”",
+   "interviews_n": 13,
+   "coverage_pct": 22.4
+  },
+  {
+   "category": "Results & practices",
+   "theme_code": "F3",
+   "theme": "Best practices",
+   "operational_definition": "Practices and recommendations that proved effective.",
+   "inclusion_criteria": "Mentions of: standardized processes, prompt skills, human-in-the-loop, champions, demos",
+   "exclusion_criteria": "Excludes: measurement (F2)",
+   "illustrative_quote_en": "“It worked best when an enthusiast adopted a tool and spread it organically.”",
+   "interviews_n": 23,
+   "coverage_pct": 39.7
+  },
+  {
+   "category": "Governance & regulation",
+   "theme_code": "G1",
+   "theme": "Governance",
+   "operational_definition": "Internal governance of AI use — control, oversight, internal models, transparency.",
+   "inclusion_criteria": "Mentions of: internal control, oversight, internal model governance, transparent AI use",
+   "exclusion_criteria": "Excludes: external regulation (G2)",
+   "illustrative_quote_en": "“We want to keep AI under control and not be carried away by it.”",
+   "interviews_n": 8,
+   "coverage_pct": 13.8
+  },
+  {
+   "category": "Governance & regulation",
+   "theme_code": "G2",
+   "theme": "Regulation",
+   "operational_definition": "External regulation and state-level rules (AI Act, sectoral supervision, expected regulation).",
+   "inclusion_criteria": "Mentions of: AI Act, sectoral supervision, expected state regulation and attitudes to it",
+   "exclusion_criteria": "Excludes: internal governance (G1)",
+   "illustrative_quote_en": "“There is the AI Act — rules on what may be entered into AI.”",
+   "interviews_n": 4,
+   "coverage_pct": 6.9
+  },
+  {
+   "category": "Future",
+   "theme_code": "H1",
+   "theme": "Future plans & expansion",
+   "operational_definition": "Plans to expand or evolve AI use (new processes, technologies, scaling, vision).",
+   "inclusion_criteria": "Mentions of: expansion to new processes/technologies, scaling, future vision",
+   "exclusion_criteria": "Excludes: current goals (A3)",
+   "illustrative_quote_en": "“We would expand AI into data analytics to support buying, selling and pricing.”",
+   "interviews_n": 48,
+   "coverage_pct": 82.8
+  }
+ ]
+}

@@ -1,0 +1,392 @@
+# ---------------------------------------------------------------------------
+# INTERVIEW DATA — never commit.
+#
+# Interview transcripts are usually confidential: participants consented to
+# anonymised citation, not to publication of what they said. Every path below
+# either holds transcript text or is derived from it and carries quotations.
+# The patterns also catch per-batch folders (prepared_hu, coded_sk, reports_pl,
+# ...), so a new run cannot quietly become committable.
+# ---------------------------------------------------------------------------
+raw*/
+prepared*/
+coded*/
+reports*/
+results*/
+
+# Flat exports and registers
+all*.csv
+register*.csv
+
+# ---------------------------------------------------------------------------
+# Transcript folders, wherever they sit.
+#
+# The patterns above catch this project's own working folders by name. They would
+# NOT catch a downloaded corpus unpacked into data/, which is exactly where
+# transcripts are likely to arrive. Matched by folder name rather than by path,
+# so an unpacked dataset is covered wherever it lands.
+#
+# data/ itself is excluded whole: a published dataset belongs cited by DOI, not
+# vendored into the software repository. The metadata files the pipeline reads
+# as config are re-included — none of them holds transcript text.
+# ---------------------------------------------------------------------------
+transcripts_clean/
+transcripts_verbatim/
+transcripts/
+# '**/data/*', not 'data/':
+#   * '*' rather than a bare directory, because git does not descend into an
+#     excluded directory and the re-inclusions below would never be reached;
+#   * '**/' because a pattern containing an internal slash is anchored to the
+#     repository root. Plain 'data/*' would stop matching once a benchmark
+#     corpus sits under verification/data/ — the leading '**/' makes the rule
+#     depth-free, so a deposit is covered wherever it is unpacked.
+**/data/*
+!**/data/README.md
+!**/data/MANIFEST.txt
+!**/data/codebook.json
+!**/data/datapackage.json
+!**/data/CITATION.cff
+
+# ---------------------------------------------------------------------------
+# Unpacked QDA projects, and the references imported out of them.
+#
+# A QualCoder (.qda) or REFI-QDA (.qdpx) project holds the transcripts INSIDE it,
+# in its own database and in its documents/ folder, so unpacking a deposit into
+# the working directory puts transcript text somewhere none of the patterns above
+# look. Matched by extension so it holds wherever the project lands.
+#
+# A reference CSV imported from one carries the coder's quotations verbatim —
+# that is the whole point of it — so it is corpus material too, however
+# permissive the deposit's licence. Each study.json names the deposit's DOI and
+# qda_import.py rebuilds the CSV from it in one command, which is what a reader
+# needs; the quotations themselves belong to the deposit, not to this repository.
+# ---------------------------------------------------------------------------
+*.qda/
+*.qdpx
+# ATLAS.ti, NVivo and MAXQDA projects carry their documents inside them as well:
+# an ATLAS.ti bundle is a folder of extensionless files no pattern above would see.
+*.atlasti/
+*.atlproj*
+*.hpr[0-9]
+*.nvp
+*.nvpx
+*.mx[0-9][0-9]
+*.mex
+Analysis_GTM/
+# The software-architecture benchmark's deposit (Zenodo 5089437) as it unzips:
+# transcripts, the MAXQDA project and its .qdpx export. Material, not source.
+Complementary_Material/
+# 'studies/*/reference*.csv' has an internal slash, so it is anchored to the
+# repository root and matches nothing once a study sits under verification/.
+# The depth-free pattern is the one that actually protects the file; the
+# anchored one is kept because it records what is meant.
+studies/*/reference*.csv
+reference*.csv
+
+# Comparison outputs quote both the model's spans and the human coder's, side by
+# side — they are as disclosing as the reference CSV itself, and nothing above
+# matched them at any depth.
+compare_*.csv
+compare_*.json
+ualpha*.csv
+
+# Any stray file of these types is data: coded output, summary workbooks, and
+# raw transcripts (which arrive as .docx).
+*.jsonl
+*.xlsx
+*.docx
+
+# Archives of any of the above
+*.zip
+
+# ---------------------------------------------------------------------------
+# The researcher's own study.
+#
+# research/ holds the two files a researcher writes by hand — their research
+# questions and their study settings. Both describe an unpublished study and
+# neither is this repository's business; only the committed templates are.
+# Excluded as 'research/*' so the re-inclusions are reachable, and left anchored
+# because research/ is a project-root folder by definition.
+#
+# analysis/ is where the wrapper puts coded output, workbooks and reports; the
+# name-based rules above (coded*/ reports*/ results*/) catch its contents, but
+# the tree is excluded whole so a future output folder cannot arrive uncovered.
+# archive/, work/ and output/ are scratch.
+# ---------------------------------------------------------------------------
+research/*
+!research/README.md
+!research/study_settings.example.json
+analysis/
+archive/
+work/
+output/
+# studies/ holds the coding frame `analyze.py questions` writes for a
+# researcher's own study, beside the two this repository ships: the template and
+# the invented example the tests run on. A researcher's frame describes their
+# study, like research/, so only those two are committed. Anchored, so the
+# benchmark configs under verification/*/studies/ are untouched.
+studies/*
+!studies/_scaffold/
+!studies/example/
+
+# ---------------------------------------------------------------------------
+# The synthetic fixture corpus is the one exception. Everything under fixtures/
+# is invented — no interview material of any kind — and it is the only thing CI
+# can ever run against, since every real artefact is excluded above. Re-include
+# it wholesale so a fixture .jsonl golden is not silently dropped.
+#
+# Nothing derived from a real interview may be placed here.
+#
+# This block sits LAST of the exclusion rules on purpose: git applies the last
+# matching pattern, so any rule added after it would quietly start excluding
+# fixtures again. Only the local-environment rules follow, and those must keep
+# matching inside fixtures/ — a fixture __pycache__ is not a fixture.
+# ---------------------------------------------------------------------------
+# '!/fixtures/', ANCHORED. Git strips a trailing slash before testing a pattern
+# for an internal one, so '!fixtures/' is a basename rule matching a directory
+# called fixtures at ANY depth — and being the last such rule in the file, it
+# would override '**/data/*' and 'research/*'. A deposit unpacked to data/fixtures/
+# is re-included as a directory, git descends into it, and a .txt transcript
+# inside matches no rule at all. The leading slash confines it to the project's
+# own fixture corpus, which is the only thing it is meant to cover.
+!/fixtures/
+!fixtures/**
+
+# ---------------------------------------------------------------------------
+# Local environment
+# ---------------------------------------------------------------------------
+.venv/
+venv/
+# The virtual environment under the name this project's own setup uses.
+.veriqualtool/
+# Claude Code's per-user settings: local permissions and paths, not project config.
+.claude/settings.local.json
+# API keys. analyze.py reads them from api_keys.env so a researcher sets a key
+# once instead of in every terminal; the committed template is
+# api_keys.example.env, which holds no key.
+api_keys.env
+.env
+__pycache__/
+*.py[cod]
+.DS_Store
+
+# ---------------------------------------------------------------------------
+# General Python tooling: GitHub's Python template. Kept below the rules above, which are the ones that protect interview data.
+# ---------------------------------------------------------------------------
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[codz]
+*$py.class
+
+# C extensions
+*.so
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# PyInstaller
+#   Usually these files are written by a python script from a template
+#   before PyInstaller builds the exe, so as to inject date/other infos into it.
+*.manifest
+*.spec
+
+# Installer logs
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py.cover
+.hypothesis/
+.pytest_cache/
+cover/
+
+# Translations
+*.mo
+*.pot
+
+# Django stuff:
+*.log
+local_settings.py
+db.sqlite3
+db.sqlite3-journal
+
+# Flask stuff:
+instance/
+.webassets-cache
+
+# Scrapy stuff:
+.scrapy
+
+# Sphinx documentation
+docs/_build/
+
+# PyBuilder
+.pybuilder/
+target/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# IPython
+profile_default/
+ipython_config.py
+
+# pyenv
+#   For a library or package, you might want to ignore these files since the code is
+#   intended to run in multiple environments; otherwise, check them in:
+# .python-version
+
+# pipenv
+#   According to pypa/pipenv#598, it is recommended to include Pipfile.lock in version control.
+#   However, in case of collaboration, if having platform-specific dependencies or dependencies
+#   having no cross-platform support, pipenv may install dependencies that don't work, or not
+#   install all needed dependencies.
+# Pipfile.lock
+
+# UV
+#   Similar to Pipfile.lock, it is generally recommended to include uv.lock in version control.
+#   This is especially recommended for binary packages to ensure reproducibility, and is more
+#   commonly ignored for libraries.
+# uv.lock
+
+# poetry
+#   Similar to Pipfile.lock, it is generally recommended to include poetry.lock in version control.
+#   This is especially recommended for binary packages to ensure reproducibility, and is more
+#   commonly ignored for libraries.
+#   https://python-poetry.org/docs/basic-usage/#commit-your-poetrylock-file-to-version-control
+# poetry.lock
+# poetry.toml
+
+# pdm
+#   Similar to Pipfile.lock, it is generally recommended to include pdm.lock in version control.
+#   pdm recommends including project-wide configuration in pdm.toml, but excluding .pdm-python.
+#   https://pdm-project.org/en/latest/usage/project/#working-with-version-control
+# pdm.lock
+# pdm.toml
+.pdm-python
+.pdm-build/
+
+# pixi
+#   Similar to Pipfile.lock, it is generally recommended to include pixi.lock in version control.
+# pixi.lock
+#   Pixi creates a virtual environment in the .pixi directory, just like venv module creates one
+#   in the .venv directory. It is recommended not to include this directory in version control.
+.pixi
+
+# PEP 582; used by e.g. github.com/David-OConnor/pyflow and github.com/pdm-project/pdm
+__pypackages__/
+
+# Celery stuff
+celerybeat-schedule
+celerybeat.pid
+
+# Redis
+*.rdb
+*.aof
+*.pid
+
+# RabbitMQ
+mnesia/
+rabbitmq/
+rabbitmq-data/
+
+# ActiveMQ
+activemq-data/
+
+# SageMath parsed files
+*.sage.py
+
+# Environments
+.env
+.envrc
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Spyder project settings
+.spyderproject
+.spyproject
+
+# Rope project settings
+.ropeproject
+
+# mkdocs documentation
+/site
+
+# mypy
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# Pyre type checker
+.pyre/
+
+# pytype static type analyzer
+.pytype/
+
+# Cython debug symbols
+cython_debug/
+
+# PyCharm
+#   JetBrains specific template is maintained in a separate JetBrains.gitignore that can
+#   be found at https://github.com/github/gitignore/blob/main/Global/JetBrains.gitignore
+#   and can be added to the global gitignore or merged into this file.  For a more nuclear
+#   option (not recommended) you can uncomment the following to ignore the entire idea folder.
+# .idea/
+
+# Abstra
+#   Abstra is an AI-powered process automation framework.
+#   Ignore directories containing user credentials, local state, and settings.
+#   Learn more at https://abstra.io/docs
+.abstra/
+
+# Visual Studio Code
+#   Visual Studio Code specific template is maintained in a separate VisualStudioCode.gitignore 
+#   that can be found at https://github.com/github/gitignore/blob/main/Global/VisualStudioCode.gitignore
+#   and can be added to the global gitignore or merged into this file. However, if you prefer, 
+#   you could uncomment the following to ignore the entire vscode folder
+# .vscode/
+# Temporary file for partial code execution
+tempCodeRunnerFile.py
+
+# Ruff stuff:
+.ruff_cache/
+
+# PyPI configuration file
+.pypirc
+
+# Marimo
+marimo/_static/
+marimo/_lsp/
+__marimo__/
+
+# Streamlit
+.streamlit/secrets.toml

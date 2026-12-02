@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use VeriQualTool in your research, please cite it as below."
+title: "VeriQualTool"
+abstract: "Codes semi-structured interviews against a researcher's own questions with a language model, and checks every quotation against the source transcript."
+type: software
+authors:
+  - family-names: "Landa"
+    given-names: "Jaromír"
+license: MIT
+repository-code: "https://github.com/SpatialHub-MENDELU/VeriQualTool"
+version: 1.0.0
+keywords:
+  - qualitative research
+  - interview coding
+  - thematic analysis
+  - large language models

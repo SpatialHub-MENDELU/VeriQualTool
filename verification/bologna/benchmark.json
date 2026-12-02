@@ -1,0 +1,9 @@
+{
+  "_comment": "Read by verification/benchmark.py. Paths are relative to this folder. Holds no interview material and is committed.",
+  "title": "Bologna — 19 Italian interviews, grounded-theory reference",
+  "study": "studies/bologna-ah/study.json",
+  "prepared": "prepared",
+  "register": "register.csv",
+  "_pilot": "The longest transcript, with the most human segments (97): a model that runs out of output room fails here if it fails anywhere.",
+  "pilot": "interview03"
+}

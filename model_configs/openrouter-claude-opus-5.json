@@ -1,0 +1,16 @@
+{
+  "_comment": "Frontier closed-weight, Anthropic line. A second frontier family, so a frontier result is not one vendor's.",
+  "_note": "temperature and top_p are both null: Claude Opus 5 rejects every sampling parameter on Anthropic's API, and OpenRouter drops one silently, so sending temperature 0 made the manifest claim a control the request did not carry (corrected 2026-10-09; runs before that date record temperature 0). The catalogue lists no seed support either, so the determinism basis is 'none'.",
+  "_routing": "NOT pinned, deliberately. The first run's served_by reads 'Claude Platform on AWS', which is OpenRouter's display name and not necessarily the slug provider.order expects; with allow_fallbacks false a wrong slug fails every run rather than routing badly. Pin it once a successful run and the OpenRouter provider list agree on the exact string. Quantisation drift is also a smaller risk here than on open weights, since the vendor serves its own model — but two unpinned runs are still not guaranteed comparable.",
+  "_seed": "Anthropic models accept no seed — OpenRouter's catalogue lists none. Sending one has it dropped upstream while the manifest claims a 'seeded' determinism basis the run never had, so it is suppressed here and the basis reads 'temperature_only', which is true.",
+  "_max_tokens": "65,536. This is a thinking model and its reasoning counts against the output cap: on Bologna interview03 it spent all 16,384 tokens reasoning and returned finish=length with no record, for $0.53. The old cap was 12.8% of the 128,000 this host publishes, so that failure says the cap was too small and nothing yet about the model. Note the signature differs from deepseek-v4-pro, which generated 107% and 105% of two very different caps: this one stopped exactly AT the ceiling, which is plain truncation. The cap is a ceiling, not a charge — only tokens generated are billed — but at $25/Mtok output a round that does fill 65,536 costs $1.64, so read the pilot's reasoning count before running the corpus.",
+  "provider": "openrouter",
+  "model": "anthropic/claude-opus-5",
+  "api_key_env": "OPENROUTER_API_KEY",
+  "max_tokens": 65536,
+  "max_continuations": 8,
+  "seed": null,
+  "extra_body": {},
+  "top_p": null,
+  "temperature": null
+}

@@ -1,0 +1,13 @@
+{
+  "_comment": "The aggregator-versus-native comparison: the SAME model as the gemini-3.1-pro baseline, reached through OpenRouter instead of Google directly.",
+  "_routing": "After the first run, read served_by from _run_manifest.json and pin it here, e.g. \"extra_body\": {\"provider\": {\"order\": [\"Fireworks\"], \"allow_fallbacks\": false}}. Until it is pinned, an aggregator may route two runs of the same model id to backends running different quantisations, and the two runs are not comparable.",
+  "_seed": "Advisory. Several upstream hosts ignore seed entirely; the manifest records it as advisory rather than as a determinism guarantee. Do not add provider.require_parameters to force the issue — it can leave the model with no eligible host at all.",
+  "provider": "openrouter",
+  "model": "google/gemini-3.1-pro-preview",
+  "api_key_env": "OPENROUTER_API_KEY",
+  "max_tokens": 65536,
+  "max_continuations": 6,
+  "seed": 1,
+  "extra_body": {},
+  "_not_a_pure_control": "It is NOT a transport-only control. The native profile sets thinking_budget 0 and the run records what the model actually accepted; this path sends no reasoning configuration at all, because OpenAICompatible has no reasoning budget and code_interviews refuses to invent one. So the two cells differ in the transport AND in the thinking configuration, and a difference between them cannot be attributed to either alone. Read it as a second Gemini data point, not as a measurement of the aggregator."
+}

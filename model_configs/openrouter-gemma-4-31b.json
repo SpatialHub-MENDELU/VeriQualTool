@@ -1,0 +1,23 @@
+{
+  "_comment": "31B, Apache-2.0. Runs on a 32–64 GB machine. The open counterpart to Gemini from the same lab, so closed and open can be compared within one lab. Host output limit is 16,384 tokens per call; continuations carry the rest.",
+  "_local": "Open weights, chosen as a model a research group can host itself. Served here through OpenRouter, so a result describes these weights on whichever host served them, not your hardware; for a genuinely local run, point an OpenAI-compatible profile at Ollama or vLLM.",
+  "_routing": "Routing pinned. An aggregator routes one model id to many hosts at different numerical precisions, and the first Bologna run of this model was served by six of them at once — results that mix fp4 and bf16 are not one measurement. allow_fallbacks is false on purpose: if this host is unavailable the run FAILS rather than quietly producing a coding at another precision. The manifest records the host that served each interview. Pinned to DeepInfra at fp8. The benchmark figures in verification/ were measured at bf16 on Novita; that endpoint left OpenRouter in late 2026, and the one bf16 endpoint left was degraded, so a rerun today is fp8 — the same weights at lower precision, close to but not a replication of those figures. Re-check the endpoints before a run (STAGES.md, 'A pin goes stale') and move the pin, rather than widening it, if this host goes too.",
+  "_seed": "Advisory. Several upstream hosts ignore seed entirely; the manifest records it as advisory rather than as a determinism guarantee. Do not add provider.require_parameters to force the issue — it can leave the model with no eligible host at all.",
+  "provider": "openrouter",
+  "model": "google/gemma-4-31b-it",
+  "api_key_env": "OPENROUTER_API_KEY",
+  "max_tokens": 16384,
+  "max_continuations": 8,
+  "seed": 1,
+  "extra_body": {
+    "provider": {
+      "order": [
+        "DeepInfra"
+      ],
+      "allow_fallbacks": false,
+      "quantizations": [
+        "fp8"
+      ]
+    }
+  }
+}

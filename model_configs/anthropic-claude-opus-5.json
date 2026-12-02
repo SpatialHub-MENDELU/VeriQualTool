@@ -1,0 +1,17 @@
+{
+  "_comment": "The same model as openrouter-claude-opus-5, called on Anthropic's own API through its OpenAI-compatible endpoint. Billed to the Console organisation that owns the key, so a Max or Team plan's monthly API credits pay for it; OpenRouter credits are not touched.",
+  "_endpoint": "Anthropic calls the compatibility layer a way to test and compare models, not a production path. For this pipeline that is the use it is put to. Ignored there: seed, response_format, logprobs. usage.completion_tokens_details is always empty, so the reasoning share of the output is not reported; completion_tokens still includes it, which is what is billed.",
+  "_sampling": "temperature AND top_p are null. Claude Opus 5 rejects every sampling parameter with a 400 on the native API, not only the pair. The OpenRouter profile still sends temperature 0, which OpenRouter presumably drops upstream, so that arm's manifest records a control the request may not have carried. Here nothing is sent and the determinism basis is honestly 'none'.",
+  "_thinking": "Opus 5 thinks by default (adaptive, effort high). The compatibility layer returns no thinking text, only the answer. Left at the default so this arm and the OpenRouter arm differ in route only.",
+  "_timeout": "1800 s, not the default 600. This is a non-streaming request, and a reply that fills 65,536 output tokens at Opus speed takes longer than ten minutes.",
+  "provider": "openai-compatible",
+  "base_url": "https://api.anthropic.com/v1",
+  "model": "claude-opus-5",
+  "api_key_env": "ANTHROPIC_API_KEY",
+  "max_tokens": 65536,
+  "max_continuations": 8,
+  "seed": null,
+  "temperature": null,
+  "top_p": null,
+  "timeout": 1800
+}

@@ -1,0 +1,170 @@
+{
+  "_comment": "Czech pack — the proof that a pack can carry a language English does not prepare you for. Three conventions worth copying into any inflected language: the country and language names carry their own preposition and case ('v Polsku', 'na Slovensku', 'v polštině'), because Czech chooses the preposition per noun and no template can; plural_rule 'czech' gives one/few/other, so '1 nález, 2 nálezy, 5 nálezů' all come out right; and each plural message is written in the case its call site governs (see _case_note). Anything not translated here falls back to en.json, key by key.",
+  "locale": "cs",
+  "plural_rule": "czech",
+  "self_name": "Czech",
+
+  "numbers": {
+    "0": "žádné", "1": "jedné", "2": "dvou", "3": "tří", "4": "čtyř", "5": "pěti",
+    "6": "šesti", "7": "sedmi", "8": "osmi", "9": "devíti", "10": "deseti",
+    "11": "jedenácti", "12": "dvanácti"
+  },
+
+  "countries": {
+    "CZ": "v Česku", "PL": "v Polsku", "HU": "v Maďarsku", "SK": "na Slovensku",
+    "AT": "v Rakousku", "DE": "v Německu", "UA": "na Ukrajině", "NO": "v Norsku"
+  },
+
+  "languages": {
+    "cs": "v češtině", "pl": "v polštině", "hu": "v maďarštině", "sk": "ve slovenštině",
+    "en": "v angličtině", "de": "v němčině", "uk": "v ukrajinštině",
+    "other": "v původním jazyce"
+  },
+
+  "messages": {
+    "verification.verified": "ověřeno — replika respondenta",
+    "verification.verified_redacted": "ověřeno — replika respondenta, anonymizováno",
+    "verification.interviewer_turn": "⚠ REPLIKA TAZATELE — nejde o data",
+    "verification.not_found": "⚠ NENÍ V PŘEPISU — bez dokladu",
+    "verification.no_transcript": "neověřeno — přepis nebyl dodán",
+
+    "report.header": "Kódovaný soubor: $coded    |    Přepis: $transcript    |    Vytvořeno: $generated",
+    "report.transcript.not_provided": "NEDODÁN",
+    "report.legend.checked": "Každá citace níže byla vyhledána v přepisu tímto skriptem a je uvedena přesně tak, jak tam stojí; číslo repliky označuje místo, kde byla skutečně nalezena, nikoli místo, které uvedl model. Z $findings zjištění bylo $verified ověřeno proti replice respondenta, $interviewer_turn odpovídalo pouze replice tazatele a $not_found se v přepisu nepodařilo najít vůbec. Zjištění v posledních dvou kategoriích jsou vyznačena červeně a nesmějí být citována.",
+    "report.legend.unchecked": "K tomuto rozhovoru NEBYL DODÁN PŘEPIS, takže žádná citace na této stránce nebyla ověřena proti zdroji. Každá citace níže je vlastní reprodukcí modelu. Než cokoli z toho použijete jako doklad, spusťte skript znovu s volbou --transcripts.",
+
+    "report.profile.missing": "V tomto souboru není záznam profilu.",
+    "report.profile.heading": "Profil",
+    "report.profile.interview": "Rozhovor",
+    "report.profile.country": "Země",
+    "report.profile.transcript_lang": "Jazyk přepisu",
+    "report.profile.position": "Pozice",
+    "report.profile.years": "Roky praxe",
+    "report.profile.work_share": "Podíl práce na tématu $topic",
+    "report.profile.consent_recording": "Souhlas — nahrávání",
+    "report.profile.consent_quotation": "Souhlas — citování",
+    "report.profile.quality": "Kvalita přepisu",
+    "report.profile.settings_derivation": "Odvození údajů",
+    "report.profile.not_stated": "neuvedeno",
+    "report.profile.unsure": "⚠ Údaje, kterými si model nebyl jistý: $items. Ověřte je dříve, než budou použity k mezinárodnímu srovnání.",
+
+    "report.finding.solution": "   [navrhované nebo uplatněné řešení]",
+    "report.finding.not_found": "⚠ CITACE NENÍ V PŘEPISU — toto zjištění nemá ověřitelný doklad a nesmí být citováno. Text modelu je níže uveden pouze k nahlédnutí.",
+    "report.finding.interviewer_turn": "⚠ REPLIKA TAZATELE — tato pasáž se nachází v replice $turn, kterou pronesl $speaker, nikoli respondent. Data tvoří pouze repliky respondenta.",
+    "report.finding.redacted": "   [anonymizováno — hranaté závorky nahrazují identifikující údaje přítomné v přepisu]",
+    "report.loc.turn": "replika $turn",
+    "report.loc.not_located": "nenalezeno",
+    "report.meta.claim": "typ výpovědi",
+    "report.meta.stance": "postoj",
+    "report.meta.level": "úroveň",
+    "report.meta.time": "čas",
+    "report.meta.groups": "skupiny",
+    "report.meta.actors": "aktéři",
+    "report.meta.programmes_laws": "programy/zákony",
+    "report.meta.figures": "údaje",
+    "report.meta.flags": "příznaky",
+
+    "report.coverage.findings": {
+      "one": "$n zjištění s ověřeným dokladem",
+      "few": "$n zjištění s ověřeným dokladem",
+      "other": "$n zjištění s ověřeným dokladem"
+    },
+    "report.coverage": "Pokrytí: $level ($findings$excluded).",
+    "report.coverage.excluded": "; $n vyřazeno, viz níže",
+    "report.not_raised": "V tomto rozhovoru nezaznělo. Z okolního materiálu se žádná odpověď nedovozuje.",
+
+    "report.notes.heading": "Poznámky pro výzkumný tým",
+    "report.notes.lead": "Vyhýbavé odpovědi, institucionální omezení, tvrzení vyžadující doložení, návazné otázky, pasáže vyžadující kontrolu rodilým mluvčím a materiál mimo rámec $sections tematických okruhů.",
+    "report.integrity.heading": "Integrita souboru",
+    "report.integrity.error": "CHYBA  $msg",
+    "report.integrity.warn": "UPOZORNĚNÍ  $msg",
+
+    "results.heading": "Výsledky",
+    "results.header": "Zdroj: $source    |    Model pro seskupení: $model    |    Vytvořeno: $generated",
+    "_case_note": "A plural message is written in the case its ONE call site governs, not in the dictionary form. 'results.interviews' only ever follows 'vychází z', which governs the genitive, so all three forms are genitive — the nominative 'rozhovory' would be correct Czech in the wrong slot. English never has to think about this, which is exactly why the pack has to own the whole phrase rather than a noun the template inflects.",
+    "results.interviews": {
+      "one": "$n expertního rozhovoru",
+      "few": "$n expertních rozhovorů",
+      "other": "$n expertních rozhovorů"
+    },
+    "results.intro": "Tato syntéza vychází z $interviews vedených $site v rámci projektu $project. Materiál je kódován podle $sections tematických okruhů rozhovorového scénáře a jejich $code_count dílčích otázek. U každé dílčí otázky jsou respondenti seskupeni podle obsahu toho, co řekli, s přesnými počty a kvalitativními určeními v textu. Reprezentativní citace jsou uvedeny doslovně v anglickém překladu, s původním zněním $source_language pod nimi, a jsou označeny identifikátorem rozhovoru a číslem repliky. Úplný seznam respondentů za každým seskupením je uveden v Poznámkách.",
+    "results.intro_flat": "Tato syntéza vychází z $interviews vedených $site v rámci projektu $project. Materiál je kódován podle $code_count otázek rozhovorového scénáře. U každé otázky jsou respondenti seskupeni podle obsahu toho, co řekli, s přesnými počty a kvalitativními určeními v textu. Reprezentativní citace jsou uvedeny doslovně v anglickém překladu, s původním zněním $source_language pod nimi, a jsou označeny identifikátorem rozhovoru a číslem repliky. Úplný seznam respondentů za každým seskupením je uveden v Poznámkách.",
+    "results.site.unknown": "v terénu",
+    "list.join": "$head a $last",
+    "results.unverified": {
+      "one": "⚠ DOKLADY NEBYLY OVĚŘENY. $n zjištění v této syntéze nebylo nikdy ověřeno proti zdrojovému přepisu, protože kódovaný materiál byl zpracován bez něj. Citace níže jsou vlastní reprodukce kódovacího modelu: není známo, zda se v rozhovorech vyskytují, ani zda je pronesl respondent, a nikoli tazatel. Počty zůstávají přesné, ale nic zde by nemělo být citováno, dokud nebude report.py spuštěn znovu s volbou --transcripts.",
+      "few": "⚠ DOKLADY NEBYLY OVĚŘENY. $n zjištění v této syntéze nebyla nikdy ověřena proti zdrojovému přepisu, protože kódovaný materiál byl zpracován bez něj. Citace níže jsou vlastní reprodukce kódovacího modelu: není známo, zda se v rozhovorech vyskytují, ani zda je pronesl respondent, a nikoli tazatel. Počty zůstávají přesné, ale nic zde by nemělo být citováno, dokud nebude report.py spuštěn znovu s volbou --transcripts.",
+      "other": "⚠ DOKLADY NEBYLY OVĚŘENY. $n zjištění v této syntéze nebylo nikdy ověřeno proti zdrojovému přepisu, protože kódovaný materiál byl zpracován bez něj. Citace níže jsou vlastní reprodukce kódovacího modelu: není známo, zda se v rozhovorech vyskytují, ani zda je pronesl respondent, a nikoli tazatel. Počty zůstávají přesné, ale nic zde by nemělo být citováno, dokud nebude report.py spuštěn znovu s volbou --transcripts."
+    },
+    "results.left_out": {
+      "one": "⚠ CHYBÍ JEDEN ROZHOVOR. Kódování rozhovoru $ids nebylo dokončeno (volání modelu selhalo), proto není zahrnut v žádném z níže uvedených počtů, které pokrývají $total. Před citováním těchto výsledků jeho kódování spusťte znovu.",
+      "few": "⚠ CHYBÍ $n ROZHOVORY. Kódování rozhovorů $ids nebylo dokončeno (volání modelu selhalo), proto nejsou zahrnuty v žádném z níže uvedených počtů, které pokrývají $total. Před citováním těchto výsledků jejich kódování spusťte znovu.",
+      "other": "⚠ CHYBÍ $n ROZHOVORŮ. Kódování rozhovorů $ids nebylo dokončeno (volání modelu selhalo), proto nejsou zahrnuty v žádném z níže uvedených počtů, které pokrývají $total. Před citováním těchto výsledků jejich kódování spusťte znovu."
+    },
+    "results.verified_note": "Všechny počty jsou vypočteny přímo z kódovaných dat, nikoli napsány jazykovým modelem. Každá zde uvedená citace byla nalezena ve zdrojovém přepisu a bylo ověřeno, že spadá do repliky respondenta; materiál, který v některé z těchto kontrol neobstál, je z této části vyloučen a je vykázán v Příloze C.",
+
+    "results.none_addressed": "Této dílčí otázce se nevěnoval nikdo z $total respondentů. Z okolního materiálu se žádné stanovisko nedovozuje.",
+    "results.group.other": "Ostatní / smíšené odpovědi",
+    "results.group.single": "Toto stanovisko zaujal jeden respondent ($id).",
+    "results.group.several": "Toto stanovisko zaujali respondenti: $phrase.",
+    "results.coverage": "Pokrytí: k této dílčí otázce se vyjádřilo $n z $total respondentů$silent.",
+    "results.coverage.silent": "; s $n respondenty nebyla vůbec otevřena",
+
+    "results.notes.heading": "Poznámky",
+    "results.notes.lead": "Každá poznámka uvádí všechny respondenty v odpovídajícím seskupení výše.",
+
+    "results.appendix_a.heading": "Příloha A: Navrhovaná a uplatněná řešení",
+    "results.appendix_a.lead": "Každé zjištění kódované jako návrh změny, doporučení opatření nebo popis opatření přijatého v reakci na uvedený problém. Řazeno podle dílčích otázek, spočteno z kódovaných dat bez účasti modelu.",
+    "results.appendix_a.none": "Žádné zjištění v korpusu nebylo kódováno jako řešení.",
+
+    "results.appendix_b.heading": "Příloha B: Pokrytí a profil kódování",
+    "results.appendix_b.lead": "Spočteno z kódovaných dat. Pokrytí se řídí pravidlem projektu: $rule.",
+    "results.appendix_b.coverage_heading": "Pokrytí podle dílčích otázek",
+    "results.appendix_b.by_unit": "$field podle okruhu",
+    "results.appendix_c.heading": "Příloha C: Audit dokladů",
+    "results.appendix_c.unchecked": "Část Výsledky výše stojí na $findings z $interviews, z nichž žádné nebylo ověřeno proti zdrojovému přepisu. U žádné citace v tomto dokumentu se netvrdí, že byla ověřena.",
+    "results.appendix_c.checked": "Část Výsledky výše stojí na $findings z $interviews. Ke každému z nich patří citace, která byla automatickým vyhledáním nalezena ve zdrojovém přepisu a u níž bylo ověřeno, že spadá do repliky respondenta.",
+    "results.findings": {
+      "_comment": "follows 'stojí na', which governs the locative",
+      "one": "$n kódovaném zjištění",
+      "few": "$n kódovaných zjištěních",
+      "other": "$n kódovaných zjištěních"
+    },
+    "results.plain_interviews": {
+      "one": "$n rozhovoru",
+      "few": "$n rozhovorů",
+      "other": "$n rozhovorů"
+    },
+    "results.excluded.heading": "Zjištění vyloučená z části Výsledky:",
+    "results.excluded.item": "$n — $state",
+    "results.excluded.note": "Zjištění, jehož citaci se v přepisu nepodařilo najít, nemá za sebou žádný doklad. Zjištění, jehož citace se objevuje pouze v replice tazatele, reprodukuje rámování tazatele, nikoli stanovisko respondenta. Ani jedno není přípustné a ani jedno se nikde v textu Výsledků nezapočítává. Pro kontrolu jsou uvedena v sešitu ze třetí fáze.",
+    "results.excluded.none": "Nebylo vyloučeno žádné zjištění: každá citace v korpusu byla nalezena ve svém přepisu uvnitř repliky respondenta.",
+    "results.respondents.heading": "Respondenti",
+
+    "table.subquestion": "Dílčí otázka",
+    "table.topic": "Téma",
+    "table.respondents": "Respondenti",
+    "table.not_raised_with": "Neotevřeno s",
+    "table.findings": "Zjištění",
+    "table.corpus_coverage": "Pokrytí korpusu",
+    "table.total": "Celkem",
+    "table.unit": "Okruh $id",
+    "table.all_units": "Všechny okruhy",
+    "field.stance": "Postoj",
+    "field.claim_type": "Typ výpovědi",
+    "field.level_referred": "Zmiňovaná úroveň",
+
+    "quantifier.one": "jeden",
+    "quantifier.two": "dva",
+    "quantifier.nearly_all": "téměř všichni",
+    "quantifier.most": "většina",
+    "quantifier.about_half": "přibližně polovina",
+    "quantifier.several": "několik",
+    "quantifier.a_few": "málo",
+    "quantifier.a_small_number": "malý počet",
+    "quantifier.all": "všech $n",
+    "quantifier.phrase": "$word ($n z $base)",
+
+    "synthesis.output_language": "\nWrite the 'label', 'overview' and 'divergence' fields in Czech. Interview ids, and the quotations you copy, stay exactly as given.\n"
+  }
+}

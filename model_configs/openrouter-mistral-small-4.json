@@ -1,0 +1,21 @@
+{
+  "_comment": "Mistral Small 4, 119B, Apache-2.0. Runs on one 80 GB GPU or a 128 GB Mac. European, and its model card lists Italian among its languages.",
+  "_local": "Open weights, chosen as a model a research group can host itself. Served here through OpenRouter, so a result describes these weights on whichever host served them, not your hardware; for a genuinely local run, point an OpenAI-compatible profile at Ollama or vLLM.",
+  "_routing": "Routing pinned. An aggregator routes one model id to many hosts at different numerical precisions, and the first Bologna run of this model was served by several of them at once — results that mix fp4 and bf16 are not one measurement. allow_fallbacks is false on purpose: if this host is unavailable the run FAILS rather than quietly producing a coding at another precision. The manifest records the host that served each interview. Pinned to Mistral: the model's own provider, and the only one serving it. It publishes no quantisation, so precision CANNOT be pinned here — say so rather than implying it is fixed.",
+  "_seed": "Advisory. Several upstream hosts ignore seed entirely; the manifest records it as advisory rather than as a determinism guarantee. Do not add provider.require_parameters to force the issue — it can leave the model with no eligible host at all.",
+  "_max_tokens": "Above 16,384: this model reasons before it writes, and its reasoning tokens count against the output cap. gpt-oss-20b at 16,384 spent every token of the cap reasoning on every Bologna interview and emitted nothing. The cap is a ceiling, not a charge — only tokens actually generated are billed. Reasoning effort is left at the model's default; lowering it would change the model under test.",
+  "provider": "openrouter",
+  "model": "mistralai/mistral-small-2603",
+  "api_key_env": "OPENROUTER_API_KEY",
+  "max_tokens": 65536,
+  "max_continuations": 8,
+  "seed": 1,
+  "extra_body": {
+    "provider": {
+      "order": [
+        "Mistral"
+      ],
+      "allow_fallbacks": false
+    }
+  }
+}

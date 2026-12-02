@@ -1,0 +1,23 @@
+Researcher
+Dzień dobry. Czy zgadza się Pan na nagrywanie tej rozmowy?
+
+OWN_01
+Tak, zgadzam się.
+
+Researcher
+Co zmieniło się w polityce rowerowej miasta w ostatnich latach?
+
+OWN_01
+Zmieniło się naprawdę bardzo dużo, przede wszystkim powstała sieć dróg rowerowych. Wcześniej nie było praktycznie nic.
+
+Researcher
+A co utrudnia dziś korzystanie z roweru najbardziej?
+
+OWN_01
+Największym problemem jest brak parkingów przy dworcu w [nazwa dzielnicy], gdzie mieszkam. To znaczy: miejsca są, ale nie da się ich zamknąć.
+
+Researcher
+Dziękuję za rozmowę.
+
+OWN_01
+Nie ma za co…

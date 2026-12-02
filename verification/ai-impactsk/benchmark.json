@@ -1,0 +1,9 @@
+{
+  "_comment": "Read by verification/benchmark.py. Paths are relative to this folder. Holds no interview material and is committed.",
+  "title": "AI-ImpactSK — 58 Slovak interviews, codebook-based thematic reference",
+  "_study": "The CODEBOOK frame, which is the frame of the human coding. studies/ai-impactsk-protocol codes from the interview protocol instead, and its code ids collide with this one's: never compare counts across the two.",
+  "study": "studies/ai-impactsk/study.json",
+  "prepared": "prepared",
+  "register": "register.csv",
+  "_pilot": "No default: name one with --pilot ID."
+}

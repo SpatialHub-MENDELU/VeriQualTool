@@ -1,0 +1,384 @@
+{
+  "_comment": "Tian, Liang & Ali Babar, 'Relationships between Software Architecture and Source Code in Practice: An Exploratory Survey and Interview', Information and Software Technology (2022), arXiv:2108.01018. Data: doi:10.5281/zenodo.5089437, CC-BY-4.0. Eight semi-structured interviews (IP1-IP8) with software practitioners, English transcripts (IP1 and IP2 were held in Chinese and translated by the authors), coded in MAXQDA with grounded theory by the first author and verified by the other two. A second benchmark beside Bologna: another language, another field, and a published interview instrument. No question in the instrument's background part (IQ1) answers to any of the coder's categories. The definitions, include and exclude lines were drafted from the instrument's wording and reviewed by the study owner on 2026-09-28, who named IQ2.1.8's fourth feature by the paper's term, interplay, and had the IQ3.1/IQ3.2 boundary tightened.",
+  "config_version": "study-1",
+  "record_schema": "veriqualtool-1",
+  "review_status": "reviewed",
+  "study": {
+    "id": "sa-sc",
+    "title": "Relationships between software architecture and source code in practice",
+    "domain_statement": "interviews with software practitioners about how the architecture of a system relates to its source code: how architecture is turned into code, traced to it, kept consistent with it and recovered from it, the approaches and tools used for this, and what it costs and gains them",
+    "topic": "the relationships between software architecture and source code in industrial practice"
+  },
+  "guide": {
+    "_comment": "as_asked is the published interview instrument (Appendix B, Table 15 of the paper), not the wording as spoken: the interviews were semi-structured, the instrument was 'only considered as a reference for the interviewers', and the order was not enforced. Each 'Our survey results show...' preamble is attached to the question it introduced. Section ids are the instrument's own IQ numbering, so a code's section is its prefix: IQ2.1.3 belongs to IQ2.",
+    "shape": "sections_with_questions",
+    "sections": [
+      {
+        "id": "IQ1",
+        "title": "Background of the participant",
+        "questions": [
+          {
+            "id": "IQ1.1",
+            "label": "Country of work",
+            "as_asked": "IQ1.1 Which country are you working in?",
+            "definition": "The country or countries where the respondent works.",
+            "include": "Mentions of: the country of the respondent's employer or workplace, a move between countries",
+            "exclude": "Excludes: countries of clients or of projects discussed as examples"
+          },
+          {
+            "id": "IQ1.2",
+            "label": "Role and function",
+            "as_asked": "IQ1.2 (Multiple choices) What are your main role and function in company projects?",
+            "definition": "The respondent's main role and function in company projects: project manager, team leader, architect, developer, consultant, tester, researcher or other.",
+            "include": "Mentions of: the respondent's job title, responsibilities, the part of a project they answer for",
+            "exclude": "Excludes: the roles of colleagues the respondent does not hold"
+          },
+          {
+            "id": "IQ1.3",
+            "label": "Experience in software development",
+            "as_asked": "IQ1.3 How long (in months) have you worked in software development?",
+            "definition": "How long the respondent has worked in software development.",
+            "include": "Mentions of: years or months in development work, when their career in software began",
+            "exclude": "Excludes: experience as an architect or designer in particular (IQ1.4)"
+          },
+          {
+            "id": "IQ1.4",
+            "label": "Experience as architect or designer",
+            "as_asked": "IQ1.4 How long (in months) have you worked as a software architect or designer?",
+            "definition": "How long the respondent has worked as a software architect or designer.",
+            "include": "Mentions of: years or months in architecture or design roles, when they began designing systems",
+            "exclude": "Excludes: development experience in general (IQ1.3)"
+          },
+          {
+            "id": "IQ1.5",
+            "label": "Largest project",
+            "as_asked": "IQ1.5 What is the size of the largest project you participated in (number of developers)?",
+            "definition": "The size, in number of developers, of the largest project the respondent has taken part in.",
+            "include": "Mentions of: the headcount of the largest team or project, its scale in developers",
+            "exclude": "Excludes: the sizes of other, smaller projects"
+          },
+          {
+            "id": "IQ1.6",
+            "label": "Domains worked in",
+            "as_asked": "IQ1.6 (Multiple choices) What are the domains or areas you worked in during your careers?",
+            "definition": "The application domains or industries the respondent has worked in: embedded systems, e-commerce, finance, healthcare, telecommunication, retail, insurance or others.",
+            "include": "Mentions of: industries, sectors, kinds of product the respondent has built software for",
+            "exclude": "Excludes: technologies, languages and frameworks, which are not domains"
+          }
+        ]
+      },
+      {
+        "id": "IQ2",
+        "title": "Relationships between architecture and code (RQ1)",
+        "as_asked": "Our survey results show that five features of relationships (Transformability, Traceability, Consistency, Influence, and Recovery) between software architecture and source code are known and considered by practitioners (we will introduce these five relationship features briefly to the participants). We want to know:",
+        "questions": [
+          {
+            "id": "IQ2.1.1",
+            "label": "Transforming architecture into code",
+            "as_asked": "IQ2.1.1 Whether and how do you transform software architecture to source code?",
+            "definition": "Whether and how the respondent turns a software architecture into source code: implementing the components it defines, deriving the code's structure from it, generating code from models.",
+            "include": "Mentions of: implementing an architecture or design, mapping components to modules, packages or services, generating code from models, the architecture guiding how code is written",
+            "exclude": "Excludes: keeping links between the two afterwards (IQ2.1.2) and checking that the code still matches (IQ2.1.3)"
+          },
+          {
+            "id": "IQ2.1.2",
+            "label": "Trace links",
+            "as_asked": "IQ2.1.2 Whether and how do you build and maintain the trace links between software architecture and source code?",
+            "definition": "Whether and how the respondent builds and maintains trace links between architectural elements and code elements: documents, naming conventions, annotations, tools recording which code implements which part of the architecture.",
+            "include": "Mentions of: traceability, mapping or linking architecture elements to code, keeping such links up to date, their absence",
+            "exclude": "Excludes: links observed at runtime (IQ2.3) and checking conformance (IQ2.1.3)"
+          },
+          {
+            "id": "IQ2.1.3",
+            "label": "Keeping architecture and code consistent",
+            "as_asked": "IQ2.1.3 Whether and how do you ensure the consistency between software architecture and source code?",
+            "definition": "Whether and how the respondent keeps source code consistent with the intended architecture: conformance checks, reviews, rules and tests, and the erosion or drift they guard against.",
+            "include": "Mentions of: consistency, conformance, architecture erosion or drift, reviews or static analysis against architectural rules, updating the architecture to match the code",
+            "exclude": "Excludes: reconstructing an architecture that was never documented (IQ2.1.6)"
+          },
+          {
+            "id": "IQ2.1.4",
+            "label": "Architecture quality affecting code quality",
+            "as_asked": "IQ2.1.4 Whether and how can the quality of software architecture influence the quality of source code?",
+            "definition": "Whether and how the quality of the software architecture affects the quality of the source code.",
+            "include": "Mentions of: a good or poor architecture leading to maintainable, readable, reliable or tangled code; architectural decisions constraining the quality of code",
+            "exclude": "Excludes: the other direction, code quality affecting the architecture (IQ2.1.5)"
+          },
+          {
+            "id": "IQ2.1.5",
+            "label": "Code quality affecting architecture quality",
+            "as_asked": "IQ2.1.5 Whether and how can the quality of source code influence the quality of software architecture?",
+            "definition": "Whether and how the quality of the source code affects the quality of the architecture.",
+            "include": "Mentions of: code smells, technical debt or poor implementation degrading the architecture; the state of the code forcing architectural change",
+            "exclude": "Excludes: the other direction, architecture quality affecting the code (IQ2.1.4)"
+          },
+          {
+            "id": "IQ2.1.6",
+            "label": "Recovering architecture from code",
+            "as_asked": "IQ2.1.6 Whether and how do you recover software architecture from source code?",
+            "definition": "Whether and how the respondent recovers or reconstructs an architecture from existing source code: reverse engineering, reading legacy code, tools that extract its structure.",
+            "include": "Mentions of: reverse engineering, architecture recovery or reconstruction, working out a system's architecture from its code, documenting it after the fact",
+            "exclude": "Excludes: checking code against an architecture already known (IQ2.1.3)"
+          },
+          {
+            "id": "IQ2.1.7",
+            "label": "Relationships used most",
+            "as_asked": "IQ2.1.7 Which types of relationships do you frequently consider and use in your work? Please give a reason(s) to support your answer.",
+            "definition": "Which of the relationships between architecture and code the respondent considers and uses most often in their work, and why.",
+            "include": "Mentions of: the relationship that matters most or is used daily, a preference among them, the reasons given",
+            "exclude": "Excludes: how one relationship is handled in practice (IQ2.1.1 to IQ2.1.6)"
+          },
+          {
+            "id": "IQ2.1.8",
+            "label": "Links among the five features",
+            "as_asked": "IQ2.1.8 Do you think there are interrelationships between the five features of relationships (Yes OR No)? Please give some examples with a reason(s) to support your answer.",
+            "definition": "Whether the respondent sees the five features — transformability, traceability, consistency, interplay (the quality of architecture and of code affecting each other), recovery — as connected to one another, with examples and reasons.",
+            "include": "Mentions of: one feature depending on, enabling or conflicting with another (trace links supporting a consistency check, for instance), and a yes or no",
+            "exclude": "Excludes: a feature discussed on its own"
+          },
+          {
+            "id": "IQ2.2.1",
+            "label": "Architectural knowledge that matters",
+            "as_asked": "IQ2.2.1 What architectural concepts and knowledge (e.g., architecture views) are considered important to support the relationships between software architecture and source code?",
+            "definition": "Which architectural concepts and knowledge — views, models, patterns, styles, decisions, documentation — the respondent considers important for relating architecture to code.",
+            "include": "Mentions of: particular views, models, patterns, styles, decisions or documents named as important",
+            "exclude": "Excludes: how that knowledge is put to use (IQ2.2.2)"
+          },
+          {
+            "id": "IQ2.2.2",
+            "label": "Using architectural knowledge",
+            "as_asked": "IQ2.2.2 How can architectural concepts and knowledge (e.g., architecture views) be used to support the relationships between software architecture and source code?",
+            "definition": "How architectural concepts and knowledge are used to relate architecture to code.",
+            "include": "Mentions of: views, models or decisions used to guide implementation, communicate the design, bring developers in or check code",
+            "exclude": "Excludes: naming which knowledge matters, without how it is used (IQ2.2.1)"
+          },
+          {
+            "id": "IQ2.2.3",
+            "label": "Architecture and implementation decisions",
+            "as_asked": "IQ2.2.3 What is the interplay between architecture decisions and implementation decisions?",
+            "definition": "The interplay between architecture decisions and implementation decisions: how one constrains, prompts or revises the other.",
+            "include": "Mentions of: architectural decisions shaping implementation choices, implementation constraints forcing architectural decisions to change, who takes which decision",
+            "exclude": "Excludes: decisions with no bearing on the other level"
+          },
+          {
+            "id": "IQ2.3",
+            "label": "Dynamic traceability",
+            "as_asked": "Our survey results show that the practitioners only mentioned static traceability between structural architecture elements and code elements without further considering dynamic traceability at runtime between source code and software architecture. IQ2.3 Do you consider and use dynamic traceability between software architecture and source code (Yes OR No)? Please give a reason(s) to support your answer.",
+            "definition": "Whether the respondent considers and uses dynamic traceability — links between architecture and code observed at runtime — and why or why not.",
+            "include": "Mentions of: runtime monitoring, tracing, logs or observability tied back to architectural elements, a yes or no, the reasons",
+            "exclude": "Excludes: static trace links kept in documents or code (IQ2.1.2)"
+          }
+        ]
+      },
+      {
+        "id": "IQ3",
+        "title": "Approaches and tools (RQ2)",
+        "questions": [
+          {
+            "id": "IQ3.1",
+            "label": "General approaches adopted",
+            "as_asked": "Our survey results show that the type of approaches adopted by most respondents for identifying, analyzing, and using the relationships between software architecture and source code are the top-down integration approaches, such as Pattern-Oriented Design (POD), Domain-Driven Design (DDD), and Service-Oriented Development (SOD). IQ3.1 Which approach do you often adopt to identify, use, and analyze the relationships between software architecture and code? Please give a reason(s) to explain your answer.",
+            "definition": "Which general approaches the respondent adopts that relate architecture to code as part of how software is designed and built, and why: design methods, architectural styles and patterns, development practices — pattern-oriented design, domain-driven design or service-oriented development, for instance. The test against IQ3.2: the approach would exist even if nobody set out to relate architecture to code.",
+            "include": "Mentions of: a design method, architectural style or pattern, or development practice the respondent follows, top-down or otherwise; the reasons for choosing it",
+            "exclude": "Excludes: techniques and tools whose purpose is to relate architecture to code — recovering, checking, tracing or generating one from the other — and whether the respondent uses any (IQ3.2)"
+          },
+          {
+            "id": "IQ3.2",
+            "label": "Dedicated approaches and tools",
+            "as_asked": "Our survey results show that dedicated approaches and tools proposed in the literature are less adopted by practitioners to identify, analyze, and use the relationships between software architecture and source code. IQ3.2 Do you ever use any dedicated approaches and tools to identify, use, and analyze the relationships between software architecture and code (Yes OR No)? Please give some approaches and tools with a reason(s) to support your answer.",
+            "definition": "Whether the respondent uses approaches or tools dedicated to identifying, analysing and using the relationships between architecture and code, and why or why not: techniques proposed for the purpose, such as architecture recovery or conformance checking, and tools that recover, check, trace or generate between the two — modelling tools that generate or synchronise code, dependency and conformance checkers, reverse-engineering and traceability tools. The test against IQ3.1: the approach or tool exists because someone set out to relate architecture to code.",
+            "include": "Mentions of: a named dedicated technique or tool, a yes or no to using one, the reasons for using one or not (cost, effort, maturity, not knowing of any)",
+            "exclude": "Excludes: general design methods, architectural styles and patterns (IQ3.1), even when a tool is used alongside them — the tool itself belongs here"
+          }
+        ]
+      },
+      {
+        "id": "IQ4",
+        "title": "Benefits and limitations (RQ3)",
+        "questions": [
+          {
+            "id": "IQ4.1",
+            "label": "Quality attributes improved",
+            "as_asked": "Our survey results show that most of the respondents realized that quality attributes (especially maintainability and reliability) of systems are improved through identifying, analyzing, and using the relationships between software architecture and source code. We want to know: IQ4.1 How can the quality attributes (especially maintainability and reliability) of systems be improved through identifying, analyzing, and using the relationships between software architecture and source code?",
+            "definition": "How quality attributes of systems — maintainability and reliability above all — are improved by identifying, analysing and using the relationships between architecture and code.",
+            "include": "Mentions of: maintainability, reliability, evolvability, performance or another quality gained, and how",
+            "exclude": "Excludes: the cost or effort of getting it (IQ4.2)"
+          },
+          {
+            "id": "IQ4.2",
+            "label": "Costs and benefits",
+            "as_asked": "Our survey results show that the main barrier for practitioners to identify, analyze, and use the relationships between software architecture and source code in practice is the cost and effort needed for bridging their gap. We want to know: IQ4.2 How do you analyze the costs (effort) and benefits when identifying, analyzing, and using the relationships between software architecture and source code?",
+            "definition": "How the respondent weighs the costs, in effort, against the benefits of identifying, analysing and using the relationships between architecture and code, the effort as a barrier included.",
+            "include": "Mentions of: time, effort, money, people or skills needed, whether it pays off, when it is not worth it",
+            "exclude": "Excludes: the quality gained, without its cost (IQ4.1)"
+          }
+        ]
+      }
+    ]
+  },
+  "text": {
+    "_comment": "English, Latin script. The transcripts label answers (IPn:, Answer:) and not questions, so qda_import.py --respondent-regex writes every turn under the two generic labels below; IP1 and IP2 carry what look like the participants' surnames as answer labels, which stay inside the ignored transcripts and are named in no committed file. IP1 and IP2 hold each answer twice in the deposit, the Chinese original and the English translation; the coder coded the English only, and the import keeps it alone (--keep-script LATIN). 'other' stays in transcript_lang for any passage left in another language.",
+    "fold_scripts": [
+      "LATIN"
+    ],
+    "fold_overrides": {},
+    "tokenizer": "prefix",
+    "legacy_encodings": [],
+    "locale": "en",
+    "roles": {
+      "researcher": [
+        "Researcher"
+      ],
+      "respondent": [
+        "Respondent"
+      ]
+    }
+  },
+  "vocabularies": {
+    "_comment": "country is one site code for the whole study: the participants worked in several countries, and which one is IQ1.1's answer, not this field. The level, group and time axes were drafted for talk about software practice and reviewed with the guide on 2026-09-28.",
+    "country": [
+      "INT"
+    ],
+    "transcript_lang": [
+      "en",
+      "other"
+    ],
+    "level_referred": [
+      "individual",
+      "team",
+      "project",
+      "organisation",
+      "industry",
+      "unspecified"
+    ],
+    "time_frames": [
+      "past",
+      "current",
+      "future",
+      "unspecified"
+    ],
+    "groups": [
+      "architects",
+      "developers",
+      "testers",
+      "managers",
+      "customers",
+      "researchers",
+      "unspecified"
+    ],
+    "extra_flags": [
+      "tool_named",
+      "approach_named"
+    ]
+  },
+  "coverage": {
+    "levels": [
+      {
+        "id": "none",
+        "max": 0
+      },
+      {
+        "id": "partial",
+        "max": 2
+      },
+      {
+        "id": "full",
+        "max": null
+      }
+    ]
+  },
+  "reference": {
+    "_comment": "Written by qda_import.py --qdpx from the deposit's MAXQDA project, exported from MAXQDA as a REFI-QDA project: the .mx18 itself is an undocumented format. Every quotation is the substring the coder's own positions select (703 selections in the whole project, all inside their sources, 96.3% with both ends between words). category_map was declared on 2026-09-28 from the WORDING of the instrument's questions, after the import had named the coder's eight root categories and before any model had coded this corpus. The category names are the coder's own, spelling and 60-character cut-off included: the comparison matches them exactly, after trimming spaces.",
+    "path": "reference_gt.csv",
+    "source": "Tian, Liang & Ali Babar (2021), CC-BY-4.0, doi:10.5281/zenodo.5089437 — not committed with this repository; export the MAXQDA project as .qdpx and run qda_import.py",
+    "label": "grounded-theory coding by the study's first author, verified by the other two",
+    "method": "grounded theory (open and selective coding), MAXQDA 2018",
+    "frame": "own",
+    "columns": {
+      "interview_id": "interview_id",
+      "code": "code",
+      "label": "label",
+      "quote": "quote",
+      "category": "code_root"
+    },
+    "_outside_reference": "IQ1, the background questions (country, role, experience, project size, domains), answers to none of the coder's eight categories, which are all about how architecture relates to code. It stays in the guide, so the model has a code for those answers rather than stretching an IQ2-IQ4 code over them; its findings there are set aside from the comparison and counted. Declared with the category map, before any model run.",
+    "outside_reference": [
+      "IQ1"
+    ],
+    "category_map": {
+      "Features of relationships": {
+        "codes": [
+          "IQ2.1.1",
+          "IQ2.1.2",
+          "IQ2.1.3",
+          "IQ2.1.4",
+          "IQ2.1.5",
+          "IQ2.1.6",
+          "IQ2.1.7",
+          "IQ2.3"
+        ],
+        "rationale": "IQ2.1.1 to IQ2.1.6 each ask about one of the five features of relationships the RQ1 preamble names (transformability, traceability, consistency, interplay in both directions, recovery); IQ2.1.7 asks which types of relationship the respondent uses; IQ2.3 asks about dynamic traceability."
+      },
+      "Interrelationships between relationships": {
+        "codes": [
+          "IQ2.1.8"
+        ],
+        "rationale": "IQ2.1.8 asks whether there are interrelationships between the five features of relationships."
+      },
+      "Architectural concepts or knowledge": {
+        "codes": [
+          "IQ2.2.1",
+          "IQ2.2.2",
+          "IQ2.2.3"
+        ],
+        "rationale": "IQ2.2.1 and IQ2.2.2 ask which architectural concepts and knowledge support the relationships, and how they are used; IQ2.2.3, in the same group of the instrument, asks about architecture decisions."
+      },
+      "Aprroaches to identify, analyze, and use the relationships": {
+        "codes": [
+          "IQ3.1",
+          "IQ3.2"
+        ],
+        "rationale": "IQ3.1 asks which approach the respondent adopts to identify, use and analyze the relationships; IQ3.2 asks about dedicated approaches and tools for the same."
+      },
+      "Tools to identify, analyze, and use the relationships": {
+        "codes": [
+          "IQ3.2"
+        ],
+        "rationale": "IQ3.2 asks about dedicated approaches and tools."
+      },
+      "Benefits of identifying, analyzing, and using the relations": {
+        "codes": [
+          "IQ4.1",
+          "IQ4.2"
+        ],
+        "rationale": "IQ4.1 asks how quality attributes are improved through the relationships; IQ4.2 asks how their costs and benefits are weighed."
+      },
+      "Cost-benefit analysis": {
+        "codes": [
+          "IQ4.2"
+        ],
+        "rationale": "IQ4.2 asks how the respondent analyzes the costs (effort) and benefits."
+      },
+      "limitations of identifying, analyzing, and using the relati": {
+        "codes": [
+          "IQ4.2"
+        ],
+        "rationale": "IQ4.2's preamble names cost and effort as the main barrier to using the relationships, and the question asks how costs are weighed."
+      }
+    }
+  },
+  "prompt": {
+    "role": "You are a qualitative research analyst on a study of how software practitioners relate a system's architecture to its source code. The material is semi-structured interviews, in English, with architects, developers and team leads working in industry in several countries. The interviewer followed a published instrument of 22 questions but let the conversation run; answers often come out of order, and one answer can bear on several questions.",
+    "short_name": "SA-SC",
+    "synthesis_field": "how practitioners relate software architecture to source code",
+    "tiebreaks": {
+      "level_referred": "`level_referred` — the level the statement is *about*: `individual` for the respondent's own practice, `team` for their team, `project` for one project or system, `organisation` for their company as a whole, `industry` for practitioners or companies in general. When a statement covers several, choose the widest one named; `unspecified` only when none can be told.",
+      "groups": "`groups` — the people the passage is about, only if the respondent names or clearly indicates them in the quoted passage: `architects`, `developers`, `testers`, `managers` (project managers, team leads), `customers` (clients, product owners, users), `researchers` (academia). Otherwise `unspecified`."
+    },
+    "_example": "Invented; no line of it comes from the interviews. It shows the record shapes and this study's vocabularies. Turn 032 is coded twice on purpose: one answer names a design approach (IQ3.1) and a check made for the purpose (IQ3.2), and the example shows the two kept apart.",
+    "constructed_id_shape": "IP-XX",
+    "finding_id_example": "IP-XX-IQ2.1.2-01",
+    "example_interview_id": "IP-XX",
+    "example_block": "{\"schema\":\"veriqualtool-1\",\"record_type\":\"profile\",\"interview_id\":\"IP-XX\",\"interview_id_source\":\"from_overrides\",\"country\":\"INT\",\"transcript_lang\":\"en\",\"settings_uncertain\":[],\"settings_derivation\":\"Role and experience from the respondent's answers to the background questions.\",\"consent_recording\":\"not_in_transcript\",\"consent_quotation\":\"not_in_transcript\",\"years_experience\":12,\"work_share_stated\":\"not stated\",\"position_description\":\"Software architect responsible for the service design of a large business system.\",\"transcript_quality\":\"Complete English transcript; answers labelled, questions read out from the instrument.\"}\n{\"schema\":\"veriqualtool-1\",\"record_type\":\"finding\",\"interview_id\":\"IP-XX\",\"country\":\"INT\",\"finding_id\":\"IP-XX-IQ2.1.2-01\",\"unit\":\"IQ2\",\"subq\":\"IQ2.1.2\",\"finding\":\"Keeps no formal trace links; package names follow the component names in the architecture diagram instead.\",\"quote\":\"We don't keep formal trace links. The package names follow the component names in the diagram, so you can find your way from one to the other.\",\"quote_en\":\"We don't keep formal trace links. The package names follow the component names in the diagram, so you can find your way from one to the other.\",\"quote_loc\":\"turn 014\",\"claim_type\":\"experience\",\"stance\":\"neutral\",\"level_referred\":\"team\",\"time_frames\":[\"current\"],\"groups\":[\"unspecified\"],\"actors\":[],\"programmes_laws\":[],\"figures\":[],\"is_solution\":false,\"flags\":[]}\n{\"schema\":\"veriqualtool-1\",\"record_type\":\"finding\",\"interview_id\":\"IP-XX\",\"country\":\"INT\",\"finding_id\":\"IP-XX-IQ3.1-01\",\"unit\":\"IQ3\",\"subq\":\"IQ3.1\",\"finding\":\"Adopts domain-driven design, with each bounded context becoming a service.\",\"quote\":\"We follow domain-driven design, so every bounded context becomes its own service.\",\"quote_en\":\"We follow domain-driven design, so every bounded context becomes its own service.\",\"quote_loc\":\"turn 032\",\"claim_type\":\"experience\",\"stance\":\"positive\",\"level_referred\":\"team\",\"time_frames\":[\"current\"],\"groups\":[\"unspecified\"],\"actors\":[],\"programmes_laws\":[],\"figures\":[],\"is_solution\":false,\"flags\":[\"approach_named\"]}\n{\"schema\":\"veriqualtool-1\",\"record_type\":\"finding\",\"interview_id\":\"IP-XX\",\"country\":\"INT\",\"finding_id\":\"IP-XX-IQ3.2-01\",\"unit\":\"IQ3\",\"subq\":\"IQ3.2\",\"finding\":\"Second point in the same answer: a check in the build that fails when the code breaks an architectural rule.\",\"quote\":\"And we added a check to the build that fails when one service reads another service's database directly.\",\"quote_en\":\"And we added a check to the build that fails when one service reads another service's database directly.\",\"quote_loc\":\"turn 032\",\"claim_type\":\"experience\",\"stance\":\"positive\",\"level_referred\":\"team\",\"time_frames\":[\"current\"],\"groups\":[\"developers\"],\"actors\":[],\"programmes_laws\":[],\"figures\":[],\"is_solution\":false,\"flags\":[]}\n{\"schema\":\"veriqualtool-1\",\"record_type\":\"finding\",\"interview_id\":\"IP-XX\",\"country\":\"INT\",\"finding_id\":\"IP-XX-IQ4.2-01\",\"unit\":\"IQ4\",\"subq\":\"IQ4.2\",\"finding\":\"Judges that keeping architecture documentation current costs more than it returns on small projects.\",\"quote\":\"On a small project, keeping the diagrams up to date costs more than it gives back.\",\"quote_en\":\"On a small project, keeping the diagrams up to date costs more than it gives back.\",\"quote_loc\":\"turn 047\",\"claim_type\":\"opinion\",\"stance\":\"negative\",\"level_referred\":\"project\",\"time_frames\":[\"current\"],\"groups\":[\"unspecified\"],\"actors\":[],\"programmes_laws\":[],\"figures\":[],\"is_solution\":false,\"flags\":[]}\n{\"schema\":\"veriqualtool-1\",\"record_type\":\"note\",\"interview_id\":\"IP-XX\",\"note_type\":\"outside_guide\",\"subq\":\"general\",\"note\":\"Spoke at length about staff turnover in their company; relevant to their situation but to no question in this guide.\",\"quote\":\"\",\"quote_en\":\"\",\"quote_loc\":\"\"}"
+  }
+}

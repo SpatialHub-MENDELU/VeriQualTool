@@ -1,0 +1,17 @@
+{
+  "_comment": "Claude Opus 5.5 on Anthropic's own API, through its OpenAI-compatible endpoint, paid by the Console organisation that owns the key (a Max or Team plan's monthly API credits). The current Opus, at $4/$20 per Mtok against Opus 5's $5/$25.",
+  "_endpoint": "As anthropic-claude-opus-5: seed and response_format are ignored, and no reasoning-token count is returned; completion_tokens still includes the reasoning, which is what is billed.",
+  "_sampling": "temperature AND top_p are null. Opus 5.5 rejects every sampling parameter with a 400. The determinism basis is honestly 'none'.",
+  "_thinking": "Opus 5.5 always thinks (adaptive); it cannot be switched off, and its DEFAULT EFFORT IS MEDIUM, one level below Opus 5's and Sonnet 5.5's high. The compatibility layer ignores reasoning_effort, so the run uses that default: report Opus 5.5 at medium effort and Sonnet 5.5 at high, and do not read an Opus-vs-Sonnet difference as model alone.",
+  "_timeout": "1800 s: a non-streaming request that fills 65,536 output tokens takes longer than the default ten minutes.",
+  "provider": "openai-compatible",
+  "base_url": "https://api.anthropic.com/v1",
+  "model": "claude-opus-5-5",
+  "api_key_env": "ANTHROPIC_API_KEY",
+  "max_tokens": 65536,
+  "max_continuations": 8,
+  "seed": null,
+  "temperature": null,
+  "top_p": null,
+  "timeout": 1800
+}

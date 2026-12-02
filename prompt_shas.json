@@ -1,0 +1,14 @@
+{
+  "_what": "SHA-256 of prompt.assemble(study), per shipped study id, over the UTF-8 bytes of the assembled prompt.",
+  "_why": "Stage 1 sends no schema, so the prompt IS the specification. Every shipped study's prompt is assembled from prompt_tmpl/ by prompt.py, and an edit to either, or to a shared default, would change it silently — including the prompts the published benchmark figures were produced with. A silent change makes two runs incomparable while both still succeed.",
+  "_when_to_update": "Only when you INTEND the prompt to change, and then in the same change as the reason. Run: python3 selfcheck.py --update-prompt-shas, and state in the commit which studies moved and why. A study whose prompt changes is not comparable with runs made before the change.",
+  "_scope": "These cover prompt assembly only. The study config itself is pinned separately, per run, as study_config_sha256 in each _run_manifest.json.",
+  "shas": {
+    "_scaffold": "14d227434ab003b68588c408677bb65d17ccc45d17cb984ab64857e6757df339",
+    "ai-impactsk": "54aa4d176d8ab3899ccd01364ab47d0ee690714389a90923432aa111a6202218",
+    "ai-impactsk-protocol": "78d05e60bc6080adde37bb9f0cc3689765a74f5dc5d3ea45dbed2db6e58e8ce0",
+    "bologna-ah": "8321bd64d731e22257213eacdcdefce6cdaa7c2daa34ff6b1ba1b214c8465ee1",
+    "example": "7429d9d7255f7d0a97cb1a6cc902e6aac07f3e06801118d2832fd4724e0ae468",
+    "sa-sc": "1c9d5717789e1ba746626cdf3197ceab3b4e803929e6d918ea35dca385b0431a"
+  }
+}

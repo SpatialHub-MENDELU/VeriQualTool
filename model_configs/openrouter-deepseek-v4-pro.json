@@ -1,0 +1,20 @@
+{
+  "_comment": "Open weights, flagship tier. The data-sovereignty cell: a university that may not send interview transcripts to a commercial API can serve these weights itself, and the question this benchmark answers is what that costs in verifiability.",
+  "_routing": "Routing pinned to CoreWeave, read from served_by in the first run's _run_manifest.json as the note that stood here instructed. allow_fallbacks is false on purpose: if this host is unavailable the run FAILS rather than quietly producing a coding at another precision. Quantisation is NOT pinned, because this host's precision for this model has not been established — `python3 code_interviews.py --check-profiles` and the OpenRouter catalogue are where to settle it, and until it is settled two runs on this config are comparable only in so far as CoreWeave is consistent with itself.",
+  "_seed": "Advisory. Several upstream hosts ignore seed entirely; the manifest records it as advisory rather than as a determinism guarantee. Do not add provider.require_parameters to force the issue — it can leave the model with no eligible host at all.",
+  "_max_tokens": "65,536, because of a measured failure at 16,384. This model reasons before it writes and its reasoning counts against the output cap: on Bologna interview03 it generated 17,538 reasoning tokens — past the 16,384 cap itself — reached the ceiling before emitting a single record, and returned finish=length with nothing usable, for $0.09. That is the same failure gpt-oss-20b showed at the same cap. The cap is a ceiling, not a charge: only tokens actually generated are billed, so raising it costs nothing on an interview that would have fitted anyway. Context is 1,048,576 tokens, so the window is not the constraint here — the host's per-call output cap is, and preflight lowers max_tokens to it automatically and says so. Reasoning effort is left at the model's default; lowering it with \"reasoning\": {\"effort\": \"low\"} would change the model under test.",
+  "provider": "openrouter",
+  "model": "deepseek/deepseek-v4-pro-0813",
+  "api_key_env": "OPENROUTER_API_KEY",
+  "max_tokens": 65536,
+  "max_continuations": 8,
+  "seed": 1,
+  "extra_body": {
+    "provider": {
+      "order": [
+        "CoreWeave"
+      ],
+      "allow_fallbacks": false
+    }
+  }
+}

@@ -1,0 +1,17 @@
+# respondent: OWN_01
+
+[001] Researcher: Dzień dobry. Czy zgadza się Pan na nagrywanie tej rozmowy?
+
+[002] OWN_01: Tak, zgadzam się.
+
+[003] Researcher: Co zmieniło się w polityce rowerowej miasta w ostatnich latach?
+
+[004] OWN_01: Zmieniło się naprawdę bardzo dużo, przede wszystkim powstała sieć dróg rowerowych. Wcześniej nie było praktycznie nic.
+
+[005] Researcher: A co utrudnia dziś korzystanie z roweru najbardziej?
+
+[006] OWN_01: Największym problemem jest brak parkingów przy dworcu w [nazwa dzielnicy], gdzie mieszkam. To znaczy: miejsca są, ale nie da się ich zamknąć.
+
+[007] Researcher: Dziękuję za rozmowę.
+
+[008] OWN_01: Nie ma za co…

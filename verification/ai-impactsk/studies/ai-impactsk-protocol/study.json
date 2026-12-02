@@ -1,0 +1,280 @@
+{
+ "_comment": "AI-ImpactSK coded against the INTERVIEW PROTOCOL (Zenodo 10.5281/zenodo.21891565, CC-BY-4.0). The coding frame is the protocol's six sections and fourteen main questions — what the interviewer actually asked — not the published codebook. studies/ai-impactsk/ holds the codebook frame; use that one to compare against the published human coding in thematic_coding.csv, and this one to code from the guide as the method intends.",
+ "_as_asked": "Every as_asked is an exact substring of data/interview_protocol_SK.docx, checked by the same recover_verbatim that checks quotations against transcripts. label, definition, include and exclude are this author's synthesis of the question and its probes — the analogue of a finding, not of a quote — and are not verifiable.",
+ "config_version": "study-1",
+ "record_schema": "veriqualtool-1",
+ "review_status": "reviewed",
+ "source_document": "data/interview_protocol_SK.docx",
+ "study": {
+  "id": "ai-impactsk-protocol",
+  "title": "Adoption and Implementation of Artificial Intelligence in Slovak Enterprises",
+  "domain_statement": "interviews with Slovak enterprises and public organisations about how they adopted and implemented artificial intelligence",
+  "topic": "artificial intelligence"
+ },
+ "guide": {
+  "shape": "sections_with_questions",
+  "sections": [
+   {
+    "id": "A",
+    "title": "Context and motivation",
+    "questions": [
+     {
+      "id": "A1",
+      "label": "Trigger and origin story",
+      "definition": "How AI adoption began: the trigger or impulse, the factors that most influenced it (market pressure, internal need, competition, customers), any technological trend or regulatory change, and who first raised the topic.",
+      "include": "Mentions of: what set adoption in motion, the influencing factors, and who raised it first",
+      "exclude": "Excludes: the objectives set and who led the project (A2)",
+      "as_asked": "Môžete mi porozprávať príbeh o tom, ako sa vo firme začalo hovoriť o zavedení a používaní umelej inteligencie?",
+      "as_asked_translated": "Can you tell me the story of how the company started talking about adopting and using artificial intelligence?"
+     },
+     {
+      "id": "A2",
+      "label": "Goals and initiator",
+      "definition": "The objectives set at the outset, whether they were measurable (cost saving of X%, revenue, other indicators), and who was the main initiator of the project.",
+      "include": "Mentions of: stated objectives, measurable targets, and the named initiator or project owner",
+      "exclude": "Excludes: the triggering event and influencing factors (A1)",
+      "as_asked": "Aké ciele ste si na začiatku stanovili a kto bol hlavným iniciátorom projektu?",
+      "as_asked_translated": "What goals did you set at the beginning, and who was the main initiator of the project?"
+     }
+    ]
+   },
+   {
+    "id": "B",
+    "title": "Areas of use and technology selection",
+    "questions": [
+     {
+      "id": "B1",
+      "label": "Processes and areas of use",
+      "definition": "Where AI is used in the company and why there: core versus support processes, whether the priority was saving, quality or innovation, and processes that were considered but excluded.",
+      "include": "Mentions of: named processes or areas, the reason for choosing them, and processes explicitly ruled out",
+      "exclude": "Excludes: which technology was chosen (B2) and who supplied it (B3)",
+      "as_asked": "V ktorých procesoch alebo oblastiach firmy AI aktuálne používate a prečo práve tam?",
+      "as_asked_translated": "In which processes or areas of the company do you currently use AI, and why there?"
+     },
+     {
+      "id": "B2",
+      "label": "Technology choice and criteria",
+      "definition": "Which AI technologies or solutions were selected and on what criteria: generative AI, predictive analytics, agents, NLP, computer vision or other, and why this rather than another.",
+      "include": "Mentions of: named technologies or solution types and the criteria behind the choice",
+      "exclude": "Excludes: where they are applied (B1) and whether they were built or bought (B3)",
+      "as_asked": "Aké AI technológie alebo riešenia ste zvolili a podľa akých kritérií?",
+      "as_asked_translated": "Which AI technologies or solutions did you choose, and by what criteria?"
+     },
+     {
+      "id": "B3",
+      "label": "Sourcing: build or buy",
+      "definition": "Whether AI was implemented in-house or through an external supplier. In-house: free or open-source versus paid licences, who may use it, whether there was own development. External: an off-the-shelf tool or one tailored to the company, whether requirements changed on the supplier's advice, and the main criteria (price, flexibility, compatibility, security).",
+      "include": "Mentions of: in-house versus external implementation, licensing, who has access, own development, supplier selection and criteria",
+      "exclude": "Excludes: the technology itself (B2) and how the rollout ran (C1)",
+      "as_asked": "Využili ste pri implementácii externého dodávateľa, alebo ste vedeli implementovať AI sami",
+      "as_asked_translated": "Did you use an external supplier, or were you able to implement AI yourselves?"
+     }
+    ]
+   },
+   {
+    "id": "C",
+    "title": "Implementation process",
+    "questions": [
+     {
+      "id": "C1",
+      "label": "Course of implementation",
+      "definition": "How implementation ran from idea to full operation: systematic introduction versus each worker using AI individually, how long the pilot and the final deployment took, and whether it was phased or all at once.",
+      "include": "Mentions of: the sequence, duration and manner of the rollout",
+      "exclude": "Excludes: who took part and how testing was run (C2)",
+      "as_asked": "Ako prebiehala implementácia – od nápadu po plnú prevádzku?",
+      "as_asked_translated": "How did the implementation proceed — from idea to full operation?"
+     },
+     {
+      "id": "C2",
+      "label": "Participants and pilot testing",
+      "definition": "Who was involved — internal teams or external partners — who was responsible for the technical side and who for the business side, and whether testing took place and on real company data.",
+      "include": "Mentions of: named roles, teams or partners, the division of responsibility, and testing arrangements",
+      "exclude": "Excludes: the timeline and phasing of the rollout (C1)",
+      "as_asked": "Kto sa do procesu zapojil – interné tímy alebo externí partneri – a ako prebiehalo pilotné testovanie?",
+      "as_asked_translated": "Who was involved — internal teams or external partners — and how did pilot testing proceed?"
+     }
+    ]
+   },
+   {
+    "id": "D",
+    "title": "Challenges and ways of solving them",
+    "questions": [
+     {
+      "id": "D1",
+      "label": "Problems encountered",
+      "definition": "The biggest problems met during implementation — technical, organisational, legal, ethical — including problems with suppliers or partners, data availability or quality, and user resistance or scepticism; which arose before launch and which after, which were unexpected, and which had the greatest impact.",
+      "include": "Mentions of: problems and obstacles as described, with their kind, timing and impact",
+      "exclude": "Excludes: what was done about them (D2)",
+      "as_asked": "S akými najväčšími problémami ste sa stretli počas implementácie – technické, organizačné, právne, etické?",
+      "as_asked_translated": "What were the biggest problems you encountered during implementation — technical, organizational, legal, ethical?"
+     },
+     {
+      "id": "D2",
+      "label": "Responses and hindsight",
+      "definition": "How the challenges were solved and what would be done differently today: learning from mistakes, changing supplier or tool, short-term versus systemic solutions, new procedures or recommendations that emerged.",
+      "include": "Mentions of: actions taken in response to a stated problem, and stated hindsight",
+      "exclude": "Excludes: the problems themselves (D1) and general good practice not tied to a problem (E1)",
+      "as_asked": "Ako ste tieto výzvy riešili a čo by ste dnes urobili inak?",
+      "as_asked_translated": "How did you solve these challenges, and what would you do differently today?"
+     }
+    ]
+   },
+   {
+    "id": "E",
+    "title": "Best practices and measuring success",
+    "questions": [
+     {
+      "id": "E1",
+      "label": "Practices that worked",
+      "definition": "The procedures or approaches that proved most effective: a standardised process for AI projects, systematic communication of the adoption to employees, and which things would be repeated or changed on a second attempt.",
+      "include": "Mentions of: practices described as having worked, and what the respondent would repeat",
+      "exclude": "Excludes: fixes for one specific stated problem (D2) and measurement of results (E2)",
+      "as_asked": "Aké postupy alebo prístupy sa vám najviac osvedčili?",
+      "as_asked_translated": "Which procedures or approaches worked best for you?"
+     },
+     {
+      "id": "E2",
+      "label": "Measuring success and results",
+      "definition": "How the success of AI projects is measured and what concrete results were achieved: percentages, time or cost savings, which KPIs are used, how measurement was carried out, and how results are described when they cannot be put in numbers.",
+      "include": "Mentions of: metrics, KPIs, figures, described results, and the method of measurement",
+      "exclude": "Excludes: practices not tied to a stated result (E1)",
+      "as_asked": "Ako meriate úspešnosť AI projektov a aké konkrétne výsledky sa podarilo dosiahnuť?",
+      "as_asked_translated": "How do you measure the success of AI projects, and what concrete results have you achieved?"
+     }
+    ]
+   },
+   {
+    "id": "F",
+    "title": "Future and closing",
+    "questions": [
+     {
+      "id": "F1",
+      "label": "Future plans",
+      "definition": "Plans in the area of AI going forward, whether use will be expanded and to which processes, and whether new technologies such as multimodal AI or autonomous systems are under consideration.",
+      "include": "Mentions of: stated intentions, planned areas, and technologies under consideration",
+      "exclude": "Excludes: the unlimited-budget hypothetical (F2)",
+      "as_asked": "Aké sú vaše plány do budúcnosti v oblasti umelej inteligencie? Plánujete rozširovať jej využitie?",
+      "as_asked_translated": "What are your future plans in the area of artificial intelligence? Do you plan to expand its use?"
+     },
+     {
+      "id": "F2",
+      "label": "Unconstrained expansion",
+      "definition": "What the respondent would do with unlimited budget and support — a hypothetical that surfaces ambitions the actual budget conceals.",
+      "include": "Mentions of: answers given to the unlimited-budget and unlimited-support question",
+      "exclude": "Excludes: plans presented as actually intended (F1)",
+      "as_asked": "Predstavte si, že máte neobmedzený rozpočet a podporu – ako by ste AI rozšírili vo firme?",
+      "as_asked_translated": "Imagine you have an unlimited budget and support — how would you expand AI in the company?"
+     },
+     {
+      "id": "F3",
+      "label": "Expected state regulation",
+      "definition": "Whether state-level regulation of AI use is expected, and whether the respondent would view such regulation positively or negatively.",
+      "include": "Mentions of: expectations about regulation and the stance taken toward it",
+      "exclude": "Excludes: regulatory change described as a trigger for adoption (A1)",
+      "as_asked": "Predpokladáte zavedenie regulácií pri využívaní AI z úrovne štátu? Vnímali by ste zavedenie regulácie pozitívne, alebo negatívne?",
+      "as_asked_translated": "Do you expect AI regulation to be introduced at the state level? Would you view such regulation positively or negatively?"
+     }
+    ]
+   }
+  ],
+  "intro": "Each code has up to four lines. **DEFINITION** is the coding rule: it decides what belongs under the code, wherever in the transcript it occurs. **AS ASKED** reproduces the interviewer's own wording from the protocol, in Slovak, to help you recognise the passage where the question was put — it is a recognition aid only, it does not widen or narrow the definition, and it is never a question for you to answer. **INCLUDE** and **EXCLUDE** decide between two codes that could both seem to fit; where they conflict with your own judgement, follow them."
+ },
+ "vocabularies": {
+  "country": [
+   "SK"
+  ],
+  "transcript_lang": [
+   "sk",
+   "en",
+   "other"
+  ],
+  "level_referred": [
+   "individual",
+   "team",
+   "organisation",
+   "sector",
+   "national",
+   "unspecified"
+  ],
+  "time_frames": [
+   "before_adoption",
+   "pilot",
+   "current",
+   "future",
+   "unspecified"
+  ],
+  "groups": [
+   "management",
+   "it_technical",
+   "marketing_sales",
+   "specialist",
+   "founder_owner",
+   "hr_administration",
+   "all_staff",
+   "unspecified"
+  ],
+  "extra_flags": [
+   "vendor_named",
+   "metric_given"
+  ]
+ },
+ "coverage": {
+  "levels": [
+   {
+    "id": "none",
+    "max": 0
+   },
+   {
+    "id": "partial",
+    "max": 2
+   },
+   {
+    "id": "full",
+    "max": null
+   }
+  ]
+ },
+ "text": {
+  "_comment": "Language and script. fold_scripts gates diacritic folding: a script that is not listed keeps every mark, which is what a strict matcher would do. LATIN alone is the behaviour this pipeline has always had. Adding CYRILLIC or ARABIC raises recall and lowers precision, and the choice is recorded in every workbook manifest because it changes the verification rate independently of the model.",
+  "fold_scripts": [
+   "LATIN"
+  ],
+  "fold_overrides": {},
+  "tokenizer": "prefix",
+  "legacy_encodings": [
+   "cp1250"
+  ],
+  "locale": "en"
+ },
+ "prompt": {
+  "_moved": "short_name and synthesis_field were under \"study\", where nothing reads them, so stage 4 wrote this study up as \"ai-impactsk-protocol\" on \"artificial intelligence\" while the config said otherwise. They are read here.",
+  "short_name": "AI-ImpactSK",
+  "synthesis_field": "artificial intelligence adoption in enterprises",
+  "_example": "Invented. It shows the record shapes and this study's vocabularies, nothing else.",
+  "role": "You are a qualitative research analyst on the project *AI-ImpactSK* (Faculty of Business Management, University of Economics in Bratislava), which studies how Slovak enterprises and public organisations adopted and implemented artificial intelligence — from the initial decision, through implementation and its difficulties, to results and future plans.\n\nThe attached document is the transcript of one semi-structured interview of roughly twenty minutes, conducted under a guarantee of anonymity. It is in Slovak, or it may be an English translation. Your task is to code it against the project's six thematic sections and emit the result as structured data, in English, for merging with several dozen other interviews. You are extracting evidence for human analysts. You are not writing a report and not drawing conclusions about any organisation or about Slovak enterprises as a whole.",
+  "finding_id_example": "SK-XX-C1-02",
+  "tiebreaks": {
+   "level_referred": "`level_referred` — the level the statement is *about*, which is often not the level the respondent works at. One person's own practice → `individual`; a team or department → `team`; a decision, policy or result holding for the whole company → `organisation`; a claim about the industry or about companies in general → `sector`; law, state policy or national conditions → `national`, even when the effects described are local. When a statement covers several levels, choose the highest one named.",
+   "time_frames": "`time_frames` — an array, keyed to the adoption itself rather than to calendar years. `before_adoption` for the situation or reasoning before AI was introduced; `pilot` for the trial or testing period; `current` for how things stand now; `future` for plans, intentions and expectations. A passage that contrasts before and now carries both. Use `unspecified` alone only when no period can be determined.",
+   "groups": "`groups` — the people inside the organisation the passage is about. Include a group **only if the respondent names or clearly indicates it in the quoted passage**. Do not infer from context and do not add the respondent's own group merely because they are speaking. Where they speak of the workforce generally, use `all_staff` alone; where no group is identifiable, `unspecified` alone.",
+   "actors": "`actors`, `programmes_laws` — record only what the passage actually names, and only if it is named in that passage. `actors` are organisations and roles — a named vendor, a consultancy, an integrator, a public body. `programmes_laws` are named laws, regulations and public programmes, not products. Give the **base (dictionary) form** of the term, not the inflected form as spoken. Never add an institution, vendor or law the respondent did not name, however obvious it seems.",
+   "figures": "`figures` — **quantities only**: percentages, headcounts, durations, costs, licence prices, volumes processed. A product or model whose name happens to contain a number is not a quantity: it belongs in `actors` if it names a vendor, and otherwise nowhere. Never calendar dates or years; those belong in `time_frames`. A quantity that is garbled or uncertain in the transcript does not go in `figures` at all, no matter how confident you are of the intended number — put it in the `finding` text instead. Every string in `figures` must appear in `quote`."
+  },
+  "example_block": "{\"schema\":\"veriqualtool-1\",\"record_type\":\"profile\",\"interview_id\":\"SK-XX\",\"interview_id_source\":\"constructed\",\"country\":\"SK\",\"transcript_lang\":\"sk\",\"settings_uncertain\":[],\"settings_derivation\":\"Company size from the respondent's own statement that they are 'around thirty people'.\",\"consent_recording\":\"yes\",\"consent_quotation\":\"yes\",\"years_experience\":8,\"work_share_stated\":\"maybe a third of my time now\",\"position_description\":\"Managing director of a small software company, also acting as product owner.\",\"transcript_quality\":\"Complete telephone interview of roughly 20 minutes, in Slovak, cleanly transcribed.\"}\n{\"schema\":\"veriqualtool-1\",\"record_type\":\"finding\",\"interview_id\":\"SK-XX\",\"country\":\"SK\",\"finding_id\":\"SK-XX-A1-01\",\"unit\":\"A\",\"subq\":\"A1\",\"finding\":\"Reports that adoption began from a developer trying a coding assistant privately rather than from any management decision.\",\"quote\":\"Nezačalo to zhora, jeden z vývojárov si to začal skúšať sám a potom nám to ukázal.\",\"quote_en\":\"It did not start from the top, one of the developers began trying it out on his own and then showed it to us.\",\"quote_loc\":\"turn 014\",\"claim_type\":\"experience\",\"stance\":\"neutral\",\"level_referred\":\"team\",\"time_frames\":[\"before_adoption\"],\"groups\":[\"it_technical\"],\"actors\":[],\"programmes_laws\":[],\"figures\":[],\"is_solution\":false,\"flags\":[\"from_practice\"]}\n{\"schema\":\"veriqualtool-1\",\"record_type\":\"finding\",\"interview_id\":\"SK-XX\",\"country\":\"SK\",\"finding_id\":\"SK-XX-E2-01\",\"unit\":\"E\",\"subq\":\"E2\",\"finding\":\"States that code review time fell by about a fifth, measured against the team's own sprint records.\",\"quote\":\"Skrátilo sa nám to asi o dvadsať percent, merali sme to na sprintoch.\",\"quote_en\":\"It shortened for us by about twenty percent, we measured it across sprints.\",\"quote_loc\":\"turn 067\",\"claim_type\":\"experience\",\"stance\":\"positive\",\"level_referred\":\"team\",\"time_frames\":[\"current\"],\"groups\":[\"it_technical\"],\"actors\":[],\"programmes_laws\":[],\"figures\":[\"dvadsať percent\"],\"is_solution\":false,\"flags\":[\"figures_given\",\"metric_given\"]}\n{\"schema\":\"veriqualtool-1\",\"record_type\":\"finding\",\"interview_id\":\"SK-XX\",\"country\":\"SK\",\"finding_id\":\"SK-XX-F3-01\",\"unit\":\"F\",\"subq\":\"F3\",\"finding\":\"States that they do not know whether state-level regulation is coming and has not looked into it.\",\"quote\":\"Úprimne, netuším, nesledoval som to.\",\"quote_en\":\"Honestly, I have no idea, I have not followed it.\",\"quote_loc\":\"turn 081\",\"claim_type\":\"opinion\",\"stance\":\"neutral\",\"level_referred\":\"national\",\"time_frames\":[\"future\"],\"groups\":[\"unspecified\"],\"actors\":[],\"programmes_laws\":[],\"figures\":[],\"is_solution\":false,\"flags\":[\"no_knowledge\"]}\n{\"schema\":\"veriqualtool-1\",\"record_type\":\"note\",\"interview_id\":\"SK-XX\",\"note_type\":\"verification_needed\",\"subq\":\"E2\",\"note\":\"The twenty-percent figure is the respondent's recollection; they say the sprint records exist but did not consult them during the call.\",\"quote\":\"Myslím že dvadsať, museli by sme sa pozrieť.\",\"quote_en\":\"I think twenty, we would have to look it up.\",\"quote_loc\":\"turn 068\"}",
+  "example_interview_id": "SK-XX"
+ },
+ "reference": {
+  "_comment": "The published human coding this study is benchmarked against. Paths are resolved against this file's own folder.",
+  "path": "../../data/thematic_coding.csv",
+  "source": "AI-ImpactSK, CC-BY-4.0, doi:10.5281/zenodo.21891565 — not committed with this repository; download it and unpack it into data/",
+  "label": "published human coding (AI-ImpactSK, 629 segments)",
+  "method": "framework-based thematic analysis (Braun & Clarke)",
+  "frame": "own",
+  "columns": {
+   "interview_id": "participant_id",
+   "code": "theme_code",
+   "label": "theme",
+   "quote": "quote"
+  }
+ }
+}

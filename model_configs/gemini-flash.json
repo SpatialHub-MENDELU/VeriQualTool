@@ -1,0 +1,13 @@
+{
+  "_comment": "Gemini 3.8 Flash on a Gemini API key (AI Studio): the same path as gemini-3.1-pro.json, in the request shape Google asks for from late 2026. gemini-vertex-flash.json is the same model through Vertex AI. Introductory $0.75/$3.75 per million tokens in/out until 2026-12-31, $1.50/$7.50 from 2027-01-01 (ai.google.dev/gemini-api/docs/pricing, read 2026-10-07).",
+  "_thinking": "high, the level of Pro's dynamic default. Thinking is billed as output and is most of the cost; low or minimal cuts it.",
+  "_sampling": "null omits temperature and top_p; newer Gemini models reject them, and since 3.6 Flash they have had no effect.",
+  "provider": "gemini",
+  "model": "gemini-3.8-flash",
+  "api_key_env": "GEMINI_API_KEY",
+  "max_tokens": 65536,
+  "thinking_level": "high",
+  "temperature": null,
+  "top_p": null,
+  "max_continuations": 6
+}

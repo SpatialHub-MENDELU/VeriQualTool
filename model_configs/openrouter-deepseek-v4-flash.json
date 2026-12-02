@@ -1,0 +1,25 @@
+{
+  "_comment": "304B, MIT. SERVER-CLASS, not laptop- or workstation-local: the smallest current DeepSeek. Pinned to the dated 0731 build so a re-run cannot drift to a newer release. The open-weights data-sovereignty cell, at a size an institution rather than an individual hosts. NOT openrouter-deepseek-v4-pro, which is 1,650B.",
+  "_local": "Open weights, chosen as a model a research group can host itself. Served here through OpenRouter, so a result describes these weights on whichever host served them, not your hardware; for a genuinely local run, point an OpenAI-compatible profile at Ollama or vLLM.",
+  "_routing": "Routing pinned. An aggregator routes one model id to many hosts at different numerical precisions, and results that mix them are not one measurement. allow_fallbacks is false on purpose: if this host is unavailable the run FAILS rather than quietly producing a coding at another precision.\nTHIS MODEL HAS NO bf16 ENDPOINT. It was pinned to Morph at bf16; that endpoint is gone, and the run failed loudly with HTTP 404 'No endpoints found for the request with quantization: bf16' — the pin working as intended. Of its 27 endpoints, 12 are fp8, 5 are fp4 and 10 publish nothing. Pinned to DeepInfra fp8: the highest precision available for this model, 1M context, 384k output cap, $0.06/$0.18. A batch from this profile is therefore fp8 while gemma, gpt-oss and qwen are bf16 — record that when comparing them; it is a difference in the measurement, not in the model. Re-check the endpoint list before a run: the precisions on offer for one model id change without notice, which is how this pin went stale.",
+  "_seed": "Advisory. Several upstream hosts ignore seed entirely; the manifest records it as advisory rather than as a determinism guarantee. Do not add provider.require_parameters to force the issue — it can leave the model with no eligible host at all.",
+  "_max_tokens": "Above 16,384: this model reasons before it writes, and its reasoning tokens count against the output cap. gpt-oss-20b at 16,384 spent every token of the cap reasoning on every Bologna interview and emitted nothing. The cap is a ceiling, not a charge — only tokens actually generated are billed. Reasoning effort is left at the model's default; lowering it would change the model under test.",
+  "provider": "openrouter",
+  "model": "deepseek/deepseek-v4-flash-0731",
+  "api_key_env": "OPENROUTER_API_KEY",
+  "max_tokens": 131072,
+  "max_continuations": 8,
+  "seed": 1,
+  "extra_body": {
+    "provider": {
+      "order": [
+        "DeepInfra"
+      ],
+      "allow_fallbacks": false,
+      "quantizations": [
+        "fp8"
+      ]
+    }
+  },
+  "_reasoning": "Reasoning-heavy, and the output cap is what decides whether it answers. At max_tokens 65,536 a 19-interview batch lost 7: three spent the ENTIRE cap on hidden reasoning and stopped on finish=length before writing a record (65,532 / 65,535 / 65,535 reasoning tokens), and four returned finish=stop with reasoning but no content at all — the model ended its turn without answering, which no cap can fix. Of the twelve that did code, several used 40k-65k output tokens, i.e. they came close to the same edge.\nmax_tokens raised to 131,072. There is room: this host publishes a 943,718 output cap and a 1M context against a ~16k transcript, so the cap was the binding constraint and nothing else was. Expect the three truncation failures to clear; the four silent finish=stop rounds are the model, not the budget, and should be reported as a failure rate rather than tuned away.\nCost follows the tokens: this model is cheap per token ($0.04/$0.08) but spends many, so a raised cap raises the bill for a round that runs long."
+}

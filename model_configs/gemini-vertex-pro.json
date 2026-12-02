@@ -1,0 +1,15 @@
+{
+  "_comment": "The primary path: Gemini Pro on a dedicated Google Cloud project, through Vertex AI. Preferred over the AI Studio config for anything that will be published — a Vertex project has its own quota, its own billing, and data-handling terms that a personal API key does not.",
+  "_setup": "One-time, outside this repository: create a GCP project, enable the Vertex AI API, then `gcloud auth application-default login`. Set VERTEX_PROJECT to the project id and VERTEX_LOCATION to a region that serves the model (for example europe-west1 or us-central1). No key is stored anywhere; auth_mode google_adc fetches a short-lived token and refreshes it mid-run.",
+  "_base_url": "Names the environment variables rather than a project id, so this file stays committable. code_interviews.py --check-profiles fails loudly if either variable is unset.",
+  "_context": "Vertex serves the model under a publisher path and publishes no inputTokenLimit, so the input window is declared here. Without it the over-long-transcript check cannot run, and a truncated transcript is the one failure this pipeline cannot detect afterwards.",
+  "_thinking": "0 asks for no thinking; pro models generally refuse and the run falls back to dynamic, recording that it did. Matches gemini-3.1-pro.json so the two paths are the same measurement.",
+  "provider": "gemini",
+  "model": "gemini-3.1-pro-preview",
+  "auth_mode": "google_adc",
+  "base_url": "https://$VERTEX_LOCATION-aiplatform.googleapis.com/v1/projects/$VERTEX_PROJECT/locations/$VERTEX_LOCATION/publishers/google",
+  "context": 1048576,
+  "max_tokens": 65536,
+  "thinking_budget": 0,
+  "max_continuations": 6
+}

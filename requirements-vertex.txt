@@ -1,0 +1,11 @@
+# Only needed for the Vertex AI path (auth_mode "google_adc").
+#
+# Kept out of requirements.txt on purpose: the AI Studio fallback
+# (model_configs/gemini-3.1-pro.json), every OpenRouter config, and both test
+# suites install and run with the three packages in requirements.txt alone, so
+# nobody without a GCP project is blocked by a dependency they cannot use.
+#
+#   pip install -r requirements.txt -r requirements-vertex.txt
+#   gcloud auth application-default login
+#
+google-auth>=2.30.0

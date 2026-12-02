@@ -1,0 +1,251 @@
+{
+ "_comment": "An invented example study, used by the test suites and as a filled-in example of a study config. No real study, project or interview lies behind it: the guide, the vocabularies and the worked example were written for this file.",
+ "config_version": "study-1",
+ "record_schema": "veriqualtool-1",
+ "review_status": "reviewed",
+ "study": {
+  "id": "example",
+  "title": "Example study: urban cycling policy (invented)",
+  "domain_statement": "expert interviews on city and district cycling policy and road safety",
+  "topic": "urban cycling"
+ },
+ "guide": {
+  "shape": "sections_with_questions",
+  "sections": [
+   {
+    "id": "1",
+    "title": "Unit 1 — City cycling policy: the biggest achievements and gaps, and how the city implements it",
+    "questions": [
+     {
+      "id": "1a",
+      "label": "Developments over the last 5–7 years: what has been achieved, what remains",
+      "definition": "developments over the last 5–7 years, medium-term horizon: what has been achieved, what remains to be resolved",
+      "as_asked": "'Developments over the last 5-7 years, medium-term horizon (what has been achieved and what remains to be resolved?)'"
+     },
+     {
+      "id": "1b",
+      "label": "Comparison with other cities",
+      "definition": "comparison with other cities at home and abroad: where ahead, where behind",
+      "as_asked": "'Comparison with other cities – where are we ahead and where are we behind?'"
+     },
+     {
+      "id": "1c",
+      "label": "Latest programmes and projects of the city government",
+      "definition": "latest programmes and projects of the city government: successes, unresolved issues",
+      "as_asked": "'Latest programs (projects) of the city government (their successes, unresolved issues, etc.)'"
+     },
+     {
+      "id": "1d",
+      "label": "Temporary measures introduced since 2020, and which were kept",
+      "definition": "since 2020, temporary or pop-up cycling measures: which measures, which were made permanent, any quantification, any comparison with other cities",
+      "as_asked": "'Since 2020, were any temporary cycling measures introduced? Which of them were made permanent? Can they be quantified or compared with other cities?'"
+     },
+     {
+      "id": "1e",
+      "label": "Future plans, and comparison with other cities' cycling policies",
+      "definition": "future plans, and comparison with other cities' cycling policies and programmes (e.g. a Dutch or Danish model)",
+      "as_asked": "'Future plans and comparison with other cycling policies and programs (e.g. the Dutch model)'"
+     }
+    ],
+    "prompt_heading": "Unit 1 — the biggest achievements and gaps of the city's recent cycling policy and how the city implements it",
+    "notes": []
+   },
+   {
+    "id": "2",
+    "title": "Unit 2 — District and neighbourhood policy: the biggest achievements and gaps, and how district authorities implement it",
+    "questions": [
+     {
+      "id": "2a",
+      "label": "Developments over the last 5–7 years: what has been achieved, what remains",
+      "definition": "developments over the last 5–7 years, medium-term horizon: what has been achieved, what remains to be resolved",
+      "as_asked": "'Developments over the last 5-7 years, medium-term horizon (what has been achieved and what remains to be resolved?)'"
+     },
+     {
+      "id": "2b",
+      "label": "Latest programmes and projects of district authorities",
+      "definition": "latest programmes and projects of district and neighbourhood authorities: successes, unresolved issues",
+      "as_asked": "'Latest programs (projects) of the district and neighbourhood authorities (their successes, unresolved issues, etc.)'"
+     },
+     {
+      "id": "2c",
+      "label": "Future plans and projects",
+      "definition": "future plans and projects",
+      "as_asked": "'Future plans/projects?'"
+     }
+    ],
+    "prompt_heading": "Unit 2 — the biggest achievements and gaps of district and neighbourhood cycling policy and how district authorities implement it",
+    "notes": [
+     "Units 1 and 2 share almost identical wording. The distinguishing criterion is the **level of government the statement is about**, not where it occurs in the interview: the city government and city-wide authorities → unit 1; district and neighbourhood authorities → unit 2. A statement that district authorities have no competence, no programmes, or no role belongs to unit 2, not unit 1."
+    ]
+   },
+   {
+    "id": "3",
+    "title": "Unit 3 — The biggest problems cyclists face and ways to solve them",
+    "questions": [
+     {
+      "id": "3a",
+      "label": "Main problems encountered by people who start cycling",
+      "definition": "main problems encountered by people who start cycling in the city",
+      "as_asked": "'What are the main problems people encounter when they start cycling in the city?'"
+     },
+     {
+      "id": "3b",
+      "label": "What discourages cycling the most",
+      "definition": "what discourages cycling the most",
+      "as_asked": "'What discourages people from cycling the most?'"
+     },
+     {
+      "id": "3c",
+      "label": "Main problems arising from regulations",
+      "definition": "main problems arising from regulations and permits (name the rule, permit or procedure wherever given)",
+      "as_asked": "'What are the main problems arising from regulations?'"
+     },
+     {
+      "id": "3d",
+      "label": "Main personal and family constraints",
+      "definition": "main personal and family constraints",
+      "as_asked": "'Main personal/family constraints?'"
+     },
+     {
+      "id": "3e",
+      "label": "Other problems",
+      "definition": "other problems",
+      "as_asked": "'Other problems?'"
+     }
+    ],
+    "prompt_heading": "Unit 3 — the biggest problems cyclists face and ways to solve them",
+    "notes": [
+     "3e is for problems that fit none of 3a–3d. A statement that some area is *not* a problem belongs to the sub-question that area falls under, with the flag `denial`."
+    ],
+    "as_asked": "'What do cyclists ask about most often? What problems do they most often want to solve?'"
+   },
+   {
+    "id": "4",
+    "title": "Unit 4 — Road safety",
+    "questions": [
+     {
+      "id": "4a",
+      "label": "Safety risks: collisions, theft, conflicts with other road users",
+      "definition": "safety risks: does cycling in the city pose specific risks at city/district level; collisions; theft; conflicts with pedestrians and drivers — record denials as carefully as assertions",
+      "as_asked": "'Safety aspects of cycling in the city – Are there any specific risks at the city or district level? Collisions? Theft? Conflicts with pedestrians or drivers?'"
+     },
+     {
+      "id": "4b",
+      "label": "Safety measures adopted by the respondent's institution",
+      "definition": "safety measures: plans, measures or strategies adopted by the respondent's institution; how significant cycling safety is on its agenda and whether that significance has changed over time",
+      "as_asked": "'Safety measures – Has your institution/department adopted any specific plans/measures/strategies relating to cycling safety? How important is the issue on its agenda? Has this changed over time?'"
+     },
+     {
+      "id": "4c",
+      "label": "Cooperation within the city and with other cities and national bodies",
+      "definition": "cooperation within the city and with other cities, national bodies or EU programmes; specific projects; joint campaigns",
+      "as_asked": "'Cooperation – Does your institution cooperate with other departments or institutions on cycling safety? With other cities or national bodies? Specific projects or joint campaigns, including EU-funded ones'"
+     },
+     {
+      "id": "4d",
+      "label": "How public debate about safety has shaped cycling policy",
+      "definition": "how public debate about road safety has shaped cycling policy, especially after serious accidents: key actors, response of the public, interaction of the city and national levels",
+      "as_asked": "'How has public debate about road safety shaped cycling policy? Especially after serious accidents. Key actors and the response of the public. City and national levels and their interaction.'"
+     }
+    ],
+    "prompt_heading": "Unit 4 — road safety",
+    "notes": [
+     "4c bundles several distinct asks. Any one of them alone is sufficient for the code: a statement about a single joint campaign on its own, or about one national body, or that no such cooperation is known, belongs under 4c.",
+     "Unit 3's heading covers both the problems and the ways of solving them. Code a proposed or applied solution to the sub-question whose problem it addresses, and set `is_solution` to true. The same applies to solutions offered under any other unit."
+    ]
+   }
+  ],
+  "intro": "Each code has two lines. **DEFINITION** is the coding rule: it decides what belongs under the code, wherever in the transcript it occurs. **AS ASKED** reproduces the interviewer's own wording from the guide, to help you recognise the passage where the question was put — it is a recognition aid only, it does not widen or narrow the definition, and it is never a question for you to answer. In the transcript this wording appears in the interview's language. Where the guide named a specific country, it is given here as 'the country', meaning the country of this interview.",
+  "_section_noun": "This guide calls its sections 'units', and the prompt says 'the four thematic units'. Other studies say 'sections'.",
+  "section_noun": "unit"
+ },
+ "text": {
+  "_comment": "Language and script. fold_scripts gates diacritic folding: a script that is not listed keeps every mark, which is what a strict matcher would do. LATIN alone is the behaviour this pipeline has always had. Adding CYRILLIC or ARABIC raises recall and lowers precision, and the choice is recorded in every workbook manifest because it changes the verification rate independently of the model.",
+  "fold_scripts": [
+   "LATIN"
+  ],
+  "fold_overrides": {},
+  "tokenizer": "prefix",
+  "legacy_encodings": [
+   "cp1250"
+  ],
+  "locale": "en",
+  "id_pattern": "^(PL|CZ|DE|AT)[-_]?[A-Za-z0-9_-]{1,20}$",
+  "_id_pattern": "What a respondent's own speaker code looks like in this corpus: PL_1, CZ01, DE-03, AT12, PL-CITY-01. Declared rather than left to the default, because stage 0 only treats a code-shape match as evidence when the study said what the shape is — an all-caps interviewer label matches a generic pattern too."
+ },
+ "vocabularies": {
+  "country": [
+   "CZ",
+   "PL",
+   "DE",
+   "AT"
+  ],
+  "transcript_lang": [
+   "cs",
+   "pl",
+   "de",
+   "en",
+   "other"
+  ],
+  "level_referred": [
+   "national",
+   "regional",
+   "local",
+   "eu",
+   "cross_border",
+   "unspecified"
+  ],
+  "time_frames": [
+   "before_2020",
+   "2020_2023",
+   "since_2024",
+   "current",
+   "future",
+   "unspecified"
+  ],
+  "groups": [
+   "commuters",
+   "children_and_students",
+   "older_people",
+   "delivery_riders",
+   "people_with_disabilities",
+   "tourists",
+   "all_cyclists",
+   "unspecified"
+  ]
+ },
+ "coverage": {
+  "levels": [
+   {
+    "id": "none",
+    "max": 0
+   },
+   {
+    "id": "partial",
+    "max": 2
+   },
+   {
+    "id": "full",
+    "max": null
+   }
+  ]
+ },
+ "prompt": {
+  "short_name": "Example study",
+  "synthesis_field": "urban cycling policy",
+  "title": "Example study — single-interview coding prompt, JSONL output (schema veriqualtool-1)",
+  "role": "You are a qualitative research analyst on an example study of urban cycling policy, which compares how cities in Czechia, Poland, Germany and Austria plan, build and govern cycling infrastructure, and what stands in the way of the people who cycle.\n\nThe attached document is the transcript of one semi-structured expert interview, conducted under a guarantee of anonymity. It may be in Czech, Polish or German, or it may be a machine translation into English. Your task is to code it against the study's four thematic units and emit the result as structured data, in English, for merging with other interviews. You are extracting evidence for human analysts. You are not writing a report and not drawing conclusions about any city as a whole.",
+  "example_block": "{\"schema\":\"veriqualtool-1\",\"record_type\":\"profile\",\"interview_id\":\"PL-XX\",\"interview_id_source\":\"constructed\",\"country\":\"PL\",\"transcript_lang\":\"pl\",\"settings_uncertain\":[],\"settings_derivation\":\"Country from repeated references to the city council and the voivodeship road authority.\",\"consent_recording\":\"yes\",\"consent_quotation\":\"yes\",\"years_experience\":12,\"work_share_stated\":\"practically all of it, maybe ninety percent\",\"position_description\":\"Long-serving officer in a city department responsible for cycling infrastructure.\",\"transcript_quality\":\"Complete interview of roughly 90 minutes, in Polish, with two short inaudible passages.\"}\n{\"schema\":\"veriqualtool-1\",\"record_type\":\"finding\",\"interview_id\":\"PL-XX\",\"country\":\"PL\",\"finding_id\":\"PL-XX-3c-01\",\"unit\":\"3\",\"subq\":\"3c\",\"finding\":\"Argues that the approval needed for every new bicycle rack in the historic centre is too slow to plan around.\",\"quote\":\"Na każdy stojak w centrum trzeba mieć zgodę konserwatora, a to trwa pół roku.\",\"quote_en\":\"Every rack in the centre needs the heritage conservator's approval [zgoda konserwatora], and that takes half a year.\",\"quote_loc\":\"turn 041\",\"claim_type\":\"experience\",\"stance\":\"negative\",\"level_referred\":\"local\",\"time_frames\":[\"current\"],\"groups\":[\"all_cyclists\"],\"actors\":[\"konserwator\"],\"programmes_laws\":[\"zgoda konserwatora\"],\"figures\":[\"pół roku\"],\"is_solution\":false,\"flags\":[\"figures_given\",\"from_practice\"]}\n{\"schema\":\"veriqualtool-1\",\"record_type\":\"finding\",\"interview_id\":\"PL-XX\",\"country\":\"PL\",\"finding_id\":\"PL-XX-4c-01\",\"unit\":\"4\",\"subq\":\"4c\",\"finding\":\"States that they are not aware of any cooperation with other cities on cycling safety.\",\"quote\":\"Nie, o niczym takim nie słyszałam.\",\"quote_en\":\"No, I have not heard of anything like that.\",\"quote_loc\":\"turn 112\",\"claim_type\":\"opinion\",\"stance\":\"neutral\",\"level_referred\":\"local\",\"time_frames\":[\"current\"],\"groups\":[\"all_cyclists\"],\"actors\":[],\"programmes_laws\":[],\"figures\":[],\"is_solution\":false,\"flags\":[\"no_knowledge\"]}\n{\"schema\":\"veriqualtool-1\",\"record_type\":\"note\",\"interview_id\":\"PL-XX\",\"note_type\":\"institutional_constraint\",\"subq\":\"4b\",\"note\":\"Becomes noticeably guarded when asked about safety measures and redirects to publicly available material.\",\"quote\":\"Wolałabym w to nie wchodzić, to nie jest moja działka.\",\"quote_en\":\"I would rather not go into that, it is not really my area.\",\"quote_loc\":\"turn 098\"}",
+  "_tiebreaks": "The tie-break lines that name THIS study's vocabulary values. They are study config rather than template text, so no other study's prompt instructs its model to emit categories its own vocabulary forbids.",
+  "finding_id_example": "PL-CITY-01-3c-02",
+  "tiebreaks": {
+   "level_referred": "`level_referred` — the level the statement is *about*, which is often not the level the respondent works at. National road law and national bodies → `national`, even when the effects described are local. When a statement covers several levels, choose the highest one named. `cross_border` is only for actual cooperation or interaction across a border; a comparison between two cities takes the level of the policy being compared.",
+   "time_frames": "`time_frames` — an array. Include every period the passage covers: a claim about 2019–2024 carries `before_2020`, `2020_2023` and `since_2024`. `current` for the present situation, `future` for plans and expectations. Use `unspecified` alone only when no period can be determined.",
+   "groups": "`groups` — include a group **only if the respondent names it in the quoted passage**. Do not infer from context. If they speak of cyclists or residents generally, use `all_cyclists` alone.",
+   "actors": "`actors`, `programmes_laws` — record only what the passage actually names, and only if it is named in that passage. Give the **base (dictionary) form** of the term, not the inflected form as spoken and not an expanded or official version: a quote containing 'zgodę konserwatora' yields 'zgoda konserwatora', not 'zgodę konserwatora' and not 'pozwolenie wojewódzkiego konserwatora zabytków'. Never add an institution or rule the respondent did not name, however obvious it seems.",
+   "figures": "`figures` — **quantities only**: budgets, kilometres, headcounts, percentages, durations. A programme or rule whose name happens to contain a number is not a quantity: 'Rower Miejski 2.0' belongs in `programmes_laws` and nowhere else. No string may appear in both `figures` and `programmes_laws`. Never calendar dates, years or date ranges; those belong in `time_frames`. A quantity that is garbled, cut off or uncertain in the transcript does not go in `figures` at all, no matter how confident you are of the intended number — put it in the `finding` text instead. Every string in `figures` must appear in `quote`."
+  },
+  "example_interview_id": "PL-XX",
+  "constructed_id_shape": "`<COUNTRY>-XX` (e.g. `PL-XX`)"
+ }
+}

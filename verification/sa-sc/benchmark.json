@@ -1,0 +1,8 @@
+{
+  "_comment": "Read by verification/benchmark.py. Paths are relative to this folder. Holds no interview material and is committed.",
+  "title": "sa-sc — 8 English interviews, grounded-theory reference (MAXQDA)",
+  "study": "studies/sa-sc/study.json",
+  "prepared": "prepared",
+  "register": "register.csv",
+  "_pilot": "No default: name one with --pilot IPn."
+}

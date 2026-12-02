@@ -1,0 +1,17 @@
+{
+  "_comment": "Gemini on the same Vertex AI project as gemini-vertex-pro.json, in the request shape Google asks for from late 2026: a thinking LEVEL instead of a thinking budget, and no sampling parameters. Google's own notice: thinking_budget is only remapped to a level on the 3.x line and returns 400 INVALID_ARGUMENT on the models after it; temperature, top_p and top_k have had no effect since Gemini 3.6 Flash and will return an error on newer models.",
+  "_model": "Change `model` to the id you want to run. The 3.1 Pro preview is here so the file is a like-for-like control for gemini-vertex-pro.json, whose budget 0 was refused on every recorded run and fell back to dynamic thinking, i.e. the model's default level.",
+  "_thinking": "high is the default level of the Pro models, so this asks explicitly for the default. Delete the key (and set \"thinking_budget\": null) to send no thinking setting at all. The manifest records the level and does NOT claim the byte-identity basis measured for an explicit budget.",
+  "_sampling": "null omits the key from the request; the manifest then records that sampling was not set rather than claiming temperature 0.",
+  "_setup": "As gemini-vertex-pro.json: VERTEX_PROJECT and VERTEX_LOCATION in api_keys.env, and `gcloud auth application-default login`.",
+  "provider": "gemini",
+  "model": "gemini-3.1-pro-preview",
+  "auth_mode": "google_adc",
+  "base_url": "https://$VERTEX_LOCATION-aiplatform.googleapis.com/v1/projects/$VERTEX_PROJECT/locations/$VERTEX_LOCATION/publishers/google",
+  "context": 1048576,
+  "max_tokens": 65536,
+  "thinking_level": "high",
+  "temperature": null,
+  "top_p": null,
+  "max_continuations": 6
+}

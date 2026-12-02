@@ -1,0 +1,17 @@
+{
+  "_comment": "Claude Sonnet 5.5 on Anthropic's own API, through its OpenAI-compatible endpoint, paid by the Console organisation that owns the key (a Max or Team plan's monthly API credits). The cheaper sibling of anthropic-claude-opus-5: $2/$10 per Mtok against $5/$25.",
+  "_endpoint": "As anthropic-claude-opus-5: seed and response_format are ignored, and no reasoning-token count is returned; completion_tokens still includes the reasoning, which is what is billed.",
+  "_sampling": "temperature AND top_p are null. Sonnet 5.5 rejects any non-default value with a 400, so temperature 0 is refused, not honoured. The determinism basis is honestly 'none'.",
+  "_thinking": "Sonnet 5.5 thinks by default (adaptive, effort high), and its thinking cannot be switched off with 'disabled'. Left at the default, as on the Opus profile, so the two Claude arms differ in model only.",
+  "_timeout": "1800 s: a non-streaming request that fills 65,536 output tokens takes longer than the default ten minutes.",
+  "provider": "openai-compatible",
+  "base_url": "https://api.anthropic.com/v1",
+  "model": "claude-sonnet-5-5",
+  "api_key_env": "ANTHROPIC_API_KEY",
+  "max_tokens": 65536,
+  "max_continuations": 8,
+  "seed": null,
+  "temperature": null,
+  "top_p": null,
+  "timeout": 1800
+}

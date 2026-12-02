@@ -1,0 +1,17 @@
+# respondent: INL_02
+
+[001] Robert: Dobrý den, souhlasíte s nahráváním tohoto rozhovoru?
+
+[002] INL_02: Ano, souhlasím.
+
+[003] Robert: Co se podle vás v cyklistické politice města nejvíce změnilo?
+
+[004] INL_02: Změnilo se toho hodně, především vznikla síť cyklostezek. To znamená: dostat se přes město je dnes výrazně snazší.
+
+[005] Robert: A co dnes cyklistům nejvíce vadí?
+
+[006] INL_02: Nejtěžší je parkování u nádraží, protože stojany jsou plné už v sedm ráno.
+
+[007] Robert: Děkuji vám za rozhovor.
+
+[008] INL_02: Není zač.

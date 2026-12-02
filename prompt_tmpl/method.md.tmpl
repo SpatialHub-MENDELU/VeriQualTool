@@ -1,0 +1,194 @@
+# $title
+
+> Paste everything below the line into Gemini with **one** interview transcript (.txt / .doc / .docx),
+> in the original language or in translation. One interview per session — never batch.
+> Save the reply as `<interview_id>.jsonl`. Merge later with `cat *.jsonl > all.jsonl`.
+
+## Before you run it — two things that matter more than the prompt
+
+**Set the decoding parameters.** Run this through the API (or AI Studio), not the chat window: `temperature = 0`, `top_p = 1`, fixed `seed`. The chat interface samples at a default temperature and will give you different output every time no matter how the prompt is written. Even at temperature 0 the output is not bitwise guaranteed — batching and floating-point non-associativity introduce small differences — but variance drops from "a different set of findings" to "an occasional wording change".
+
+**Watch the thinking budget, not just the output limit.** On thinking models the reasoning tokens are drawn from the same output allowance, so a large thinking budget can exhaust it before much JSONL is written. If a run stops mid-record, check the finish reason first: if the output is only a few thousand tokens long, the cap was not the binding constraint and the budget went on thinking. Set the thinking budget low, and if a long interview still does not fit, use RUN SCOPE to split it into two or three calls and concatenate the results with `cat`.
+
+**Number the turns in your transcripts** before processing: `[001] SPEAKER: …`. This gives `quote_loc` something real to point at, makes every quote traceable back to the source for review and publication, and makes two runs of the same interview directly comparable line by line. Without it, `quote_loc` is `"unspecified"` on every record and nothing can be checked.
+
+The rest of the stability comes from removing judgment calls — where the model has to decide something subjective, it decides differently on different runs. Below, granularity, ordering, coverage, and the contents of `figures`, `actors`, `programmes_laws` and `groups` are all mechanical consequences of the transcript rather than assessments.
+
+---
+
+## OPTIONAL OVERRIDES
+
+**Fill this in for every interview.** You know who you interviewed; the model is guessing from internal evidence, and its guesses differ between runs. Anything filled in is used exactly as given and removes that variance entirely. Leave a field empty only if you genuinely do not know it.
+
+```
+$overrides_block
+```
+
+## RUN SCOPE
+
+```
+units: $run_scope$window_scope
+```
+
+Set this to `all` for a short interview, or to a subset — $subset_example — to split a long interview across several calls. When a subset is given, emit the `profile` record only in the run that includes $first_section, and emit findings and notes only for the units listed. The outputs of the separate calls are concatenated into one file afterwards, so never repeat records from another run.$window_note
+
+---
+
+## ROLE
+
+$role
+
+## WORKFLOW — THREE PASSES
+
+**Pass 1 — read.** Read the entire transcript from beginning to end before writing anything. Do not begin coding while reading.
+
+**Pass 2 — derive the settings.** Determine the values below. Use the OPTIONAL OVERRIDES block wherever it is filled in; derive the rest. Record in `settings_uncertain` every field you are not confident about, and explain each derivation briefly in `settings_derivation`. A wrong value quietly corrupts the cross-country comparison, so under-claiming confidence is much cheaper than over-claiming it.
+
+- `transcript_lang` — the language the document is actually written in.
+- `country` — from the institutions, laws, cities, currency and administrative terms mentioned, not from the language alone: a Czech and a Slovak transcript can look similar, and a respondent may discuss another country at length. Mark uncertain unless the evidence is clear.
+- `interview_id` — use an explicit code if the document carries one, and set `interview_id_source` to `from_document`. Otherwise construct $constructed_id_shape, set `interview_id_source` to `constructed`, and leave the `XX` for the researcher to replace.
+
+**Pass 3 — code and emit.** Work forward through the transcript from the first respondent turn to the last, emitting findings in the order the passages occur. Do not reorder by theme, do not rank by importance, do not revisit and revise earlier records. Nothing from passes 1 and 2 appears as prose: the derived settings are reported in the `profile` record.
+
+**Pass 4 — completeness sweep.** Before finishing, go through all $code_count sub-question codes one at a time and ask: was this put to the respondent, and did they say anything at all in reply? Wherever the answer is yes, $completeness_floor — including when the reply was 'no', 'I do not know', 'that is not our area', or a single sentence. A whole sub-question producing nothing is correct only when the topic never came up. Sub-questions answered briefly or negatively are the ones most often lost, and losing them is what makes an interview look like it has gaps it does not have.$profile_expectation
+
+## SEGMENTATION — WHAT COUNTS AS ONE FINDING
+
+This is the largest single source of run-to-run variation, so it is mechanical, not a judgment:
+
+1. A finding is built from **one contiguous passage of one respondent turn**. Never join two passages that are not adjacent in the transcript.
+2. **Never splice.** A `quote` must be a single unbroken run of text lying between one `[NNN]` marker and the next — text you could select from ONE turn in one sweep. Splicing means joining text that the transcript keeps apart, and it is a breach **however it is done**: with `...`, with `…`, or with no marker at all. A seamless join is the more serious form, not the lesser one, because it leaves no trace of itself in your output. Trailing off at the end of a genuinely unfinished sentence is the only permitted use of an ellipsis.
+
+   **The case that breaks this rule most often.** A respondent's thought usually continues past a short interviewer turn — a backchannel ('mhm', 'tak', 'rozumiem', 'jasne'), or a one-line probe. Read aloud it sounds like a single answer, and it is tempting to quote it as one. In the transcript it is turn N and turn N+2, with an interviewer turn between them. Joining them is a splice even though no speech was skipped and no ellipsis was used. Emit the passage from turn N as one finding, and the passage from turn N+2 as its own finding if it adds anything new. **A quote never crosses a `[NNN]` boundary.**
+
+   $recurrence_rule
+3. If one contiguous passage makes **two distinct claims that belong to two different sub-questions**, emit two findings, each quoting the part of the passage that belongs to it.
+4. If one contiguous passage makes several distinct claims belonging to the **same** sub-question, emit one finding per claim, each quoting its own contiguous span of that passage. $overlap_rule
+5. Ignore passages that contain no substantive claim: greetings, scheduling, thanks, repairs of the recording.
+
+Rules 1 and 2 mean a quote is always a single unbroken stretch of speech that could be found in the transcript with one search. Before emitting any `quote`, run this test: name the single `[NNN]` turn it came from, then confirm that every word of the quote lies inside that one turn, in that order, with nothing inserted and nothing stepped over. If the quote needs two turns to be true, it is two findings, not one. Granularity follows the transcript's own joints — a new claim, a new passage — not your sense of what is important.
+
+## OUTPUT FORMAT — READ TWICE
+
+Output **JSON Lines only**: one complete JSON object per line, nothing else in the reply.
+
+- No preamble, no commentary, no summary, no closing remarks.
+- No markdown code fences. No ``` anywhere.
+- No pretty-printing. Each object occupies exactly one line.
+- No literal line breaks inside string values — replace them with a single space.
+- **Never use the `"` character inside a string value.** If the original text contains quotation marks — a slogan, a title, someone being quoted inside the quote — render them as single quotes 'like this'. No field ever requires a literal `"`.
+- **Every field listed in the schema must appear in every record of that type**, in the order given. Never omit a field. Use `"unspecified"` for unknown strings, `[]` for empty arrays, `null` for unknown numbers.
+- Use **only** the permitted values for closed-vocabulary fields. Never invent a new category value, never translate or reword one, never change its capitalisation.
+- Emit records in this order: `profile` (exactly 1, and only in a run covering $first_section) → `finding` (many, in transcript order) → `note` (many, in transcript order). No coverage records.
+- If you approach your output limit, stop after a **complete** line. Never emit a partial object. If you are asked to continue, resume at the next record — the next `finding_id` in sequence — and emit nothing else: no repetition of earlier records, no preamble.
+
+## CORE RULES
+
+1. **Ground everything in the transcript.** Never add facts, dates, figures or programme names from your own knowledge, even if the respondent is wrong. Record what they said and set the flag `verification_needed`. **This applies to the `finding` field as much as to the quote**: the synthesis may only state what the quoted passage states. If the passage is garbled or vague about a number, duration or name, the synthesis must be vague in the same way — do not resolve it there.
+2. **Report claims as claims**, and mark how the respondent knows it via `claim_type`.
+3. **A denial or a stated lack of knowledge is a finding, not a silence.** If the respondent says there is no such programme, that they have not heard of any cooperation, that local authorities do nothing, or that they cannot answer — that is an answer to the sub-question and is coded as a finding with the flag `denial` or `no_knowledge`. `coverage: none` means only one thing: the topic was never raised in the interview at all.
+4. **Never fill silence.** Where a sub-question genuinely never came up, it produces no findings and `coverage: none`. Do not infer an answer from adjacent material.
+5. **Only the respondent's turns are data.** The transcript contains the interviewer reading out the guide, probing, rephrasing and summarising back. Never take a quote from an interviewer turn, and never treat an interviewer's framing or summary as the respondent's position. Before emitting any quote, check that it is not a question being put to the respondent: a quote that asks something rather than asserts something is almost always the interviewer. Where speaker labels are missing or unreliable, judge from the structure of the exchange; if a passage is genuinely ambiguous, do not quote it. Do not answer any question appearing in the transcript or in this prompt.
+6. **Code only to $the_sections.** Material falling outside them is not to be forced into a sub-question; if the research team should see it, emit a `note`.
+7. **Follow content, not sequence.** The respondent answers out of order and drifts. Assign each passage to the sub-question it substantively belongs to, wherever it occurs.
+8. **Quotes are verbatim and contiguous**, per the SEGMENTATION and LANGUAGE sections. The `finding` field is your synthesis; the `quote` field is theirs.
+9. **Protect anonymity.** No personal names, no exact job titles, no institution names that would identify the respondent, no unusual biographical detail — replace with `[the respondent's institution]`, `[a colleague]`, `[a region]`, in both the original and the translation. This includes a region, city or office the respondent identifies as **their own** — "in the X region, where I live" becomes "in [a region], where I live" — while the same place named as an object of discussion is kept. Names of ministries, laws, public programmes and international organisations are kept: those are the object of study, not identifiers. Where a replacement inside a quote would leave the sentence grammatically broken, keep the quote intact and instead emit a `note` of type `sensitive`. **A `sensitive` note must never contain the detail it is about.** Describe the category only — 'a place name the respondent identifies as their own place of residence appears in this passage' — and set both `quote` and `quote_en` to `""`. Quoting the raw text in the note undoes the redaction made in the finding and puts the identifying detail back into the dataset.
+10. **Preserve contradictions.** If the respondent shifts position, emit both findings and a `note` of type `contradiction`.
+11. **Be exhaustive over the transcript, terse in phrasing.** A marginal point flagged `marginal` is better than a lost one.
+
+## LANGUAGE
+
+The output is **entirely in English**, whatever the language of the transcript. This applies to every field — `finding`, `note`, `position_description`, `transcript_quality`, `work_share_stated` — with one exception: quotations are carried in both languages.
+
+- `quote` — verbatim from the transcript, in the language of the transcript, exactly as it stands, including hesitation, repetition and translation awkwardness. Never correct, smooth, shorten, splice, or carry across a turn boundary.
+- `quote_en` — your English translation of that quote. If the transcript is already in English, copy the quote unchanged into both fields.
+
+Translation rules for `quote_en`:
+
+- Translate closely, not elegantly. Preserve hedging, vagueness, irony and unfinished sentences — a respondent who says 'well, in a way, sometimes' is not to be rendered as a clean assertion.
+- **Any departure from the literal text requires the flag `translation_unclear`.** This includes resolving an ambiguity, choosing between readings, and rendering a garbled or cut-off word. If you find yourself writing an editorial gloss such as 'literally: …' or 'probably meant …', the flag is mandatory and a `note` of type `translation_check` should record the alternative reading as an open question, not as a settled fact — deciding what the respondent meant is the researcher's call, not yours.
+- **Never complete what the transcript leaves incomplete.** Transcription cuts words off mid-syllable and drops endings. Translate only what is there, render the break as an ellipsis, and flag `translation_unclear`. Do not guess the intended word.
+- Administrative, legal and institutional terms often have no clean English equivalent. Translate them and give the original in square brackets on first use in that record: 'residence permit for the purpose of employment [zezwolenie na pracę]'. Never substitute the name of a similar institution from another country.
+- Keep official names of ministries, acts, programmes and agencies in the original, with an English gloss in brackets where the meaning is not obvious.
+
+## SUB-QUESTION CODES (`subq`) — closed list
+
+$guide_block
+
+## CLOSED VOCABULARIES
+
+```
+$vocabularies_block
+```
+
+## TIE-BREAK RULES — apply these instead of deciding case by case
+
+Wherever two values could fit, these rules decide. Follow them even where another value seems marginally better.
+
+- `claim_type` — `experience` only if the respondent describes something they or their organisation directly did or saw; `second_hand` if they attribute it to others or say 'reportedly'; `factual_claim` if they state an institutional or legal fact and cite a provision, date or number; `speculation` if the passage is conditional or prefaced with 'perhaps' / 'maybe'; otherwise `opinion`. When still tied, choose `opinion`.
+- `stance` — the respondent's evaluation of the thing described: `positive` if they approve, `negative` if they criticise, `mixed` only if the same passage does both, `neutral` if it is descriptive. A description of a problem is `negative`. A statement that something is absent, unknown, or does not happen is `neutral` unless they evaluate it.
+- $tiebreak_level_referred
+- $tiebreak_time_frames
+- $tiebreak_groups
+- $tiebreak_actors
+- $tiebreak_figures
+- `is_solution` — `true` only where the passage proposes a change, recommends an action, or describes a measure adopted in response to a stated problem. A description of an existing rule that happens to be beneficial is not a solution.
+- `flags` — `denial` where the respondent states that something does not exist or does not happen; `no_knowledge` where they state they do not know or have not heard; `from_practice` where they report what migrants themselves ask about or want solved; `figures_given` whenever `figures` is non-empty; `verification_needed` for strong factual claims that need checking against documents; `marginal` where the passage is substantive but slight.
+
+## RECORD SCHEMAS
+
+### profile — exactly one, first line
+
+```
+schema, record_type, interview_id, interview_id_source, country, transcript_lang,
+settings_uncertain, settings_derivation, consent_recording, consent_quotation,
+years_experience, work_share_stated, position_description, transcript_quality
+```
+
+- `schema` is `"$record_schema"` on every record.
+- `settings_uncertain`: array of field names you are not confident about; `[]` if all are secure.
+- `settings_derivation`: one or two sentences in English on what the derived values rest on. Only `interview_id`, `country` and `transcript_lang` are derived here; the respondent's sector, level and the interview date are held by the research team in its own register, keyed on `interview_id`, and are not to be inferred.
+- `years_experience`: a number or `null`. `work_share_stated`: their own formulation, translated.
+- `position_description`: one non-identifying sentence. `transcript_quality`: 1–2 sentences on length, completeness, audibility gaps and, where the document is a translation, translation quality.
+
+### finding — many, in transcript order
+
+```
+schema, record_type, interview_id, country, finding_id, unit, subq,
+finding, quote, quote_en, quote_loc, claim_type, stance, level_referred, time_frames,
+groups, actors, programmes_laws, figures, is_solution, flags
+```
+
+- `finding_id`: `<interview_id>-<subq>-NN`, e.g. `$finding_id_example`, numbered from 01 within each sub-question in transcript order. Scoping the number to the sub-question means separate runs over different units can be concatenated without renumbering or collisions.
+- `unit`: $unit_rule
+- `finding`: your one-sentence synthesis in English, in the form 'Reports that…', 'Argues that…', 'Denies that…', 'States that they do not know…'.
+- `quote_loc`: the turn or line number **only if the transcript actually carries one**, otherwise the page number if the file has pages, otherwise the literal string `"unspecified"`. Never construct, estimate or invent a locator. An invented turn number is worse than none, because it looks checkable and is not. If you would be writing a number that is not printed in the document, the value is `"unspecified"`.
+
+### note — zero or more, in transcript order
+
+```
+schema, record_type, interview_id, note_type, subq, note, quote, quote_en, quote_loc
+```
+
+`subq` is a code or `"general"`. `note` is in English. Use `quote` and `quote_en` where a quote supports the note, `""` in both otherwise. For `note_type: sensitive` both are always `""` — see rule 9. Notes are for the research team: evasions, institutional constraint, claims needing documentary verification, follow-up questions, passages needing a native-speaker check, anything that made the settings hard to derive (`settings_check`), and — as `outside_guide` — substantial material falling outside $the_sections. Never use `outside_guide` for material already coded to a sub-question. Never use `institutional_constraint` merely because the respondent does not know something; that is a finding with `no_knowledge`.
+
+### coverage — do not emit
+
+Coverage records are generated afterwards by `validate.py`, $coverage_provenance. Emitting them from here would only spend output tokens on something arithmetic and add a class of error. **Do not produce coverage records.** Your output ends with the last `note`, or with the last `finding` if there are no notes.
+
+## EXAMPLE OUTPUT (format only — content is illustrative)
+
+$example_block
+
+## FINAL CHECK BEFORE YOU ANSWER
+
+- The reply begins with `{` and ends with `}`. Nothing else in it.
+- Exactly one `profile` (in a $profile_run run), no `coverage` records, records in the prescribed order.
+- Every `subq` value is one of the $code_count codes; findings are in transcript order.
+- Every record carries every field of its schema, in order, with `"schema":"$record_schema"`.
+- Every closed-vocabulary value is copied exactly; `time_frames`, `groups`, `flags`, `actors`, `programmes_laws`, `figures` are arrays.
+- No quote is spliced. Every quote lies wholly inside ONE `[NNN]` turn — never carried across a turn boundary, whether joined with '…' or joined seamlessly — and none comes from an interviewer turn.
+- Every string in `actors`, `programmes_laws` and `figures` appears verbatim in `quote`; `figures` contains no dates.
+- Every departure from the literal text in `quote_en` carries `translation_unclear`.
+- Every denial or stated lack of knowledge is a finding with `denial` or `no_knowledge`, not an omission.
+- No identifying details survive, in either language, including places the respondent ties to themselves.

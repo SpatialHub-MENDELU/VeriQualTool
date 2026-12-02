@@ -1,0 +1,305 @@
+{
+ "_comment": "Bologna FICLIT, 'What do we mean by data in the arts and humanities?' (Zenodo 10.5281/zenodo.6123290, CC0). Two frames exist in this corpus and they do not nest. The GUIDE below is the interview protocol: ten prompts that appear verbatim, marked '**...**', identically in all nineteen transcripts — it was recovered from the transcripts themselves, not reconstructed. The HUMAN CODING is a grounded-theory tree of 263 emergent codes under 8 root categories, built after the fact. The model codes against the guide; the human reference is compared to it on character spans, which is why reference.frame is 'own'.",
+ "config_version": "study-1",
+ "record_schema": "veriqualtool-1",
+ "review_status": "reviewed",
+ "study": {
+  "id": "bologna-ah",
+  "title": "What do we mean by \"data\" in the arts and humanities?",
+  "domain_statement": "interviews with humanities researchers about the materials they collect and create, how they keep and share them, and whether they would call any of it 'data'",
+  "topic": "research data in the arts and humanities"
+ },
+ "guide": {
+  "_comment": "as_asked is the question's wording in the transcripts, character for character. The labels, definitions, include and exclude lines are written for this config and are not in the source deposit: they are an editorial addition and every count downstream depends on them.",
+  "shape": "sections_with_questions",
+  "sections": [
+   {
+    "id": "1",
+    "title": "Current research",
+    "questions": [
+     {
+      "id": "Q1",
+      "label": "Projects under way",
+      "as_asked": "1. Per cominciare, mi descriverebbe brevemente i/il progetti/o di ricerca che sta portando avanti in questo periodo?",
+      "definition": "The research project or projects the respondent is working on at the time of the interview, including its subject, scale, funding and collaborators.",
+      "include": "Mentions of: the project's topic, duration, funding, partners, the respondent's own role in it",
+      "exclude": "Excludes: the materials the project uses (Q2) and the publications it produces (Q1 only if named as project output)"
+     }
+    ]
+   },
+   {
+    "id": "2",
+    "title": "Research materials",
+    "questions": [
+     {
+      "id": "Q2",
+      "label": "Inventory of materials",
+      "as_asked": "2. Vorrei creare una lista il più possibile completa dei materiali di ricerca normalmente utilizzati nella sua disciplina (sto pensando ad es. a fonti primarie, oppure pubblicazioni, ma anche o qualsiasi altro tipo di materiale, inteso nel modo più ampio possibile). Mi può elencare il tipo di materiali che sta raccogliendo e/o creando nella sua ricerca?",
+      "definition": "Which kinds of material the respondent collects or creates — primary sources, publications, manuscripts, corpora, images, notes, software, anything they name.",
+      "include": "Mentions of: a named type of research material, whether collected or produced",
+      "exclude": "Excludes: the form, storage or documentation of those materials (Q3A, Q3B)"
+     }
+    ]
+   },
+   {
+    "id": "3",
+    "title": "Form, documentation and method",
+    "questions": [
+     {
+      "id": "Q3A",
+      "label": "Format and storage",
+      "as_asked": "3a. Mi potrebbe descrivere ciascuno di questi materiali? In particolare, vorrei saperne di più del loro formato, analogico o digitale che sia, e come/dove sono conservati.",
+      "definition": "The physical or digital form each material takes and where it is kept — file formats, media, repositories, personal drives, library or archive holdings.",
+      "include": "Mentions of: analogue vs digital form, file formats, storage location, backup, infrastructure used to hold material",
+      "exclude": "Excludes: end-of-project decisions about what to keep (Q6)"
+     },
+     {
+      "id": "Q3B",
+      "label": "Documentation and standards",
+      "as_asked": "3b. E sono solitamente accompagnati da qualche tipo di documentazione? Ci sono degli standard riconosciuti all'interno della disciplina riguardo questi materiali?",
+      "definition": "Whether materials carry documentation or metadata, and whether recognised disciplinary standards govern them.",
+      "include": "Mentions of: metadata, catalogue records, named standards or schemas, or their explicit absence",
+      "exclude": "Excludes: methods of working with the material (Q3C)"
+     },
+     {
+      "id": "Q3C",
+      "label": "Methodologies",
+      "as_asked": "3c. E sempre parlando di standard e di buone pratiche, esistono delle metodologie riconosciute e applicate di frequente all'interno della disciplina? Sono descritte o formalizzate in qualche modo?",
+      "definition": "Recognised methods and working practices in the discipline, and whether they are written down or formalised anywhere.",
+      "include": "Mentions of: named methods, schools or traditions of practice, formalisation or its absence, how method is learned",
+      "exclude": "Excludes: documentation attached to materials (Q3B)"
+     }
+    ]
+   },
+   {
+    "id": "4",
+    "title": "Access and sharing",
+    "questions": [
+     {
+      "id": "Q4",
+      "label": "Who has access, and sharing",
+      "as_asked": "4. Chi ha accesso a questi materiali? Li condivide (o li condividerebbe) con altri colleghi/ricercatori? E con il pubblico in generale (per esempio online, ma non solo)?",
+      "definition": "Who can reach the material — the respondent alone, collaborators, the discipline, the public — and the respondent's willingness to share it.",
+      "include": "Mentions of: access restrictions, sharing with colleagues, publication online, openness or reluctance and the reasons given",
+      "exclude": "Excludes: legal obstacles to sharing (Q5) and general attitudes to open science, which are coded where they are stated"
+     }
+    ]
+   },
+   {
+    "id": "5",
+    "title": "Confidentiality, rights and security",
+    "questions": [
+     {
+      "id": "Q5",
+      "label": "Privacy, copyright and security",
+      "as_asked": "5. Qualcuno dei materiali elencati contiene informazioni confidenziali o che riguardano la privacy di qualcuno? Ci sono considerazioni da fare riguardo la loro proprietà intellettuale/copyright? E preoccupazioni riguardo alla sicurezza di qualcuno o qualcosa?",
+      "definition": "Confidential or personal information in the materials, intellectual property and copyright, and any security concern about people or objects.",
+      "include": "Mentions of: personal data, confidentiality, copyright holders, permissions and licences, physical or digital security of holdings",
+      "exclude": "Excludes: practical access arrangements with no rights dimension (Q4)"
+     }
+    ]
+   },
+   {
+    "id": "6",
+    "title": "Retention and disposal",
+    "questions": [
+     {
+      "id": "Q6",
+      "label": "Keeping and discarding",
+      "as_asked": "6. Come decide quali materiali conservare e quali scartare alla fine del progetto? E dove tiene quelli che decide di conservare?",
+      "definition": "How the respondent decides what survives the end of a project and where the surviving material goes.",
+      "include": "Mentions of: criteria for keeping or discarding, deposit in an archive or repository, personal retention, loss of material",
+      "exclude": "Excludes: day-to-day storage during the project (Q3A)"
+     }
+    ]
+   },
+   {
+    "id": "7",
+    "title": "Which materials are data",
+    "questions": [
+     {
+      "id": "Q7",
+      "label": "Materials the respondent calls data",
+      "as_asked": "7. Ultimamente si parla molti di \"open data\" e quindi di \"dati\" della ricerca. Ripensando ai materiali di cui abbiamo parlato, ce ne sono alcuni che considerebbe \"dati\"? Se sì, quali?",
+      "definition": "Which of the respondent's own materials they would, or would not, call data — and on what grounds.",
+      "include": "Mentions of: a specific material named as data or refused as data, the condition that makes it so, discomfort with the term applied to their own work",
+      "exclude": "Excludes: a general definition of the word offered independently of their materials (Q8)"
+     }
+    ]
+   },
+   {
+    "id": "8",
+    "title": "Defining data",
+    "questions": [
+     {
+      "id": "Q8",
+      "label": "Definition of 'data'",
+      "as_asked": "8. Più in generale, cosa mi risponderebbe se le chiedessi di definire la parola \"dati\"?",
+      "definition": "The respondent's general definition of the word 'data', including a refusal to define it or a statement that it does not apply to their field.",
+      "include": "Mentions of: a stated definition, a condition for something to count as data, a rejection of the term, a contrast with other disciplines",
+      "exclude": "Excludes: which of their own materials qualify (Q7)"
+     }
+    ]
+   }
+  ]
+ },
+ "text": {
+  "_comment": "Italian, Latin script. Folding behaves as it always has. legacy_encodings is empty: the deposit is UTF-8 throughout, and the published .txt files carry a BOM, which qda_import.py reports rather than silently absorbs.",
+  "fold_scripts": [
+   "LATIN"
+  ],
+  "fold_overrides": {},
+  "tokenizer": "prefix",
+  "legacy_encodings": [],
+  "locale": "en",
+  "roles": {
+   "_comment": "The labels qda_import.py writes. The deposit's transcripts carry no speaker labels at all — the interviewer's ten questions are marked typographically, between double asterisks, and the import turns that convention into roles. Declaring them here is what stops stage 0 guessing which side is the respondent.",
+   "researcher": [
+    "Intervistatrice",
+    "Intervistatore"
+   ],
+   "respondent": [
+    "Intervistato",
+    "Intervistata"
+   ]
+  }
+ },
+ "vocabularies": {
+  "country": [
+   "IT"
+  ],
+  "transcript_lang": [
+   "it",
+   "other"
+  ],
+  "level_referred": [
+   "individual",
+   "project",
+   "research_group",
+   "discipline",
+   "institution",
+   "national",
+   "unspecified"
+  ],
+  "time_frames": [
+   "past",
+   "current",
+   "future",
+   "unspecified"
+  ],
+  "groups": [
+   "researchers",
+   "students",
+   "collaborators",
+   "librarians_archivists",
+   "technical_staff",
+   "publishers",
+   "general_public",
+   "unspecified"
+  ],
+  "extra_flags": [
+   "standard_named",
+   "tool_named"
+  ]
+ },
+ "coverage": {
+  "levels": [
+   {
+    "id": "none",
+    "max": 0
+   },
+   {
+    "id": "partial",
+    "max": 2
+   },
+   {
+    "id": "full",
+    "max": null
+   }
+  ]
+ },
+ "reference": {
+  "_comment": "Written by qda_import.py from the deposit's QualCoder project. Every quotation here is the exact substring the coder's own offsets select, so it is verbatim by construction rather than by luck — 'quote' is a cached copy of characters char_start:char_end of the source. frame is 'own': the coders used a 263-code grounded-theory tree, not the ten guide questions the model codes against, so the two frames are compared on character-span overlap and not on code identity. Run compare.py with --min-overlap.",
+  "path": "reference_gtm.csv",
+  "source": "Gualandi, Pareschi & Peroni (2022), CC0, doi:10.5281/zenodo.6123290 — not committed with this repository; unpack it and run qda_import.py",
+  "label": "grounded-theory coding by the study's own coder (874 segments, 259 codes)",
+  "method": "grounded theory (Urquhart 2013), open coding in QualCoder 2.9",
+  "frame": "own",
+  "columns": {
+   "interview_id": "interview_id",
+   "code": "code",
+   "label": "label",
+   "quote": "quote",
+   "category": "code_root"
+  },
+  "category_map": {
+   "_comment": "Which guide questions answer to each of the coder's eight root categories, for alpha within a category. Every entry is justified from the WORDING of the question (as_asked above) and the NAMES in the coder's own code tree — never from agreement figures. Stated plainly: this mapping was written after the per-category crosswalk from a model run had been displayed, so it is not blind. Before citing category alpha, have someone who has not seen that output review it, or re-derive it independently, and report any change.",
+   "general info on projects": {
+    "codes": [
+     "Q1"
+    ],
+    "rationale": "Q1 asks the respondent to describe the research projects they are carrying out."
+   },
+   "materials": {
+    "codes": [
+     "Q2",
+     "Q3A",
+     "Q3B"
+    ],
+    "rationale": "Q2 asks for a list of research materials; Q3a asks to describe each of 'questi materiali' (format, storage); Q3b asks whether they carry documentation and standards. All three take the materials as their object."
+   },
+   "methodologies and workflows": {
+    "codes": [
+     "Q3C",
+     "Q6"
+    ],
+    "rationale": "Q3c asks about recognised methodologies and their formalisation. Q6 asks how material is kept or discarded, and the coder filed 'keeping/discarding' as a subcategory of this root."
+   },
+   "copyright and privacy": {
+    "codes": [
+     "Q5"
+    ],
+    "rationale": "Q5 asks about confidential information, privacy, intellectual property and copyright."
+   },
+   "is this data? and what is data?": {
+    "codes": [
+     "Q7",
+     "Q8"
+    ],
+    "rationale": "Q7 asks which materials the respondent would call data; Q8 asks for a definition of the word."
+   },
+   "statements on open science, open data, open access": {
+    "codes": [
+     "Q4",
+     "Q7"
+    ],
+    "rationale": "Q4 asks about sharing with colleagues and with the public, including online; Q7 introduces the topic explicitly as 'open data'."
+   },
+   "statements on technology": {
+    "codes": [],
+    "rationale": "No question in the guide asks about technology."
+   },
+   "research evaluation": {
+    "codes": [],
+    "rationale": "No question in the guide asks about research evaluation."
+   }
+  }
+ },
+ "prompt": {
+  "_example": "Invented. It shows the record shapes and this study's vocabularies, nothing else. Q2 appears twice on purpose: a respondent listing their materials names several in one breath, and a worked example that stops at one teaches the model to stop at one.",
+  "role": "You are a qualitative research analyst on a study of research practice in the arts and humanities, carried out at the Department of Classical Philology and Italian Studies (FICLIT) of the University of Bologna. The study asks what humanities researchers collect and create, how they describe, keep and share it, and whether they would call any of it 'data'.\n\nThe attached document is the transcript of one semi-structured interview, conducted under a guarantee of anonymity and anonymised before publication. It is in Italian. The interviewer's ten questions appear in the transcript between double asterisks; everything else is the respondent. Your task is to code the respondent's answers against the interview guide — eight sections and ten questions — and emit the result as structured data, in English, for merging with eighteen other interviews. You are extracting evidence for human analysts. You are not writing a report and not drawing conclusions about the discipline as a whole.",
+  "short_name": "Bologna-AH",
+  "synthesis_field": "how humanities researchers understand and handle their research materials",
+  "constructed_id_shape": "IT-XX",
+  "tiebreaks": {
+   "level_referred": "`level_referred` — the level the statement is *about*, which is often not the level the respondent works at. Their own habits and choices → `individual`; a specific project and the people on it → `project`; a standing team or laboratory → `research_group`; a claim about how philologists, linguists or art historians work in general → `discipline`; a university library, archive, department or its rules → `institution`; law, national infrastructure or funder policy → `national`. When a statement covers several levels, choose the highest one named.",
+   "time_frames": "`time_frames` — an array. `past` for materials, projects or practices described as finished; `current` for how the respondent works now; `future` for plans, intentions and expectations, including what they would do if asked. A passage contrasting former and present practice carries both. Use `unspecified` alone only when no period can be determined, which is common in answers about definitions.",
+   "groups": "`groups` — the people the passage is about. Include a group **only if the respondent names or clearly indicates it in the quoted passage**. Do not infer from context and do not add the respondent's own group merely because they are speaking. `librarians_archivists` covers custodians of collections; `technical_staff` covers developers and digitisation staff; `general_public` covers readers and audiences outside the academy. Where no group is identifiable, `unspecified` alone.",
+   "actors": "`actors`, `programmes_laws` — record only what the passage actually names, and only if it is named in that passage. `actors` are organisations, collections and roles: a named library, archive, publisher, repository, research infrastructure or funder. `programmes_laws` are named laws, licences and public programmes — GDPR, a named copyright provision, a Creative Commons licence, a national open-access mandate — not software products. Give the **base (dictionary) form** of the term, not the inflected form as spoken. Never add an institution or law the respondent did not name, however obvious it seems.",
+   "figures": "`figures` — **quantities only**: counts of items, durations, sizes, costs, numbers of collaborators, extents of a collection. A manuscript shelfmark or a standard whose name contains a number is not a quantity: a shelfmark belongs in the `finding` text and a standard in `actors` or nowhere. Never calendar dates or centuries; a period of composition belongs in the `finding` text and the interview's own time frame in `time_frames`. A quantity that is garbled or uncertain in the transcript does not go in `figures` at all, no matter how confident you are of the intended number. Every string in `figures` must appear in `quote`."
+  },
+  "finding_id_example": "IT-XX-Q2-02",
+  "example_interview_id": "IT-XX",
+  "example_block": "{\"schema\":\"veriqualtool-1\",\"record_type\":\"profile\",\"interview_id\":\"IT-XX\",\"interview_id_source\":\"constructed\",\"country\":\"IT\",\"transcript_lang\":\"it\",\"settings_uncertain\":[],\"settings_derivation\":\"Discipline from the respondent's own statement that they work on medieval manuscripts.\",\"consent_recording\":\"yes\",\"consent_quotation\":\"yes\",\"years_experience\":15,\"work_share_stated\":\"quasi tutto il mio tempo di ricerca\",\"position_description\":\"Researcher in medieval philology, working on a manuscript edition project.\",\"transcript_quality\":\"Complete in-person interview, in Italian, cleanly transcribed and anonymised.\"}\n{\"schema\":\"veriqualtool-1\",\"record_type\":\"finding\",\"interview_id\":\"IT-XX\",\"country\":\"IT\",\"finding_id\":\"IT-XX-Q2-01\",\"unit\":\"2\",\"subq\":\"Q2\",\"finding\":\"Names manuscript reproductions as the primary material collected for the project.\",\"quote\":\"Il materiale principale sono le riproduzioni dei manoscritti, che raccolgo da diverse biblioteche.\",\"quote_en\":\"The main material is the reproductions of the manuscripts, which I collect from various libraries.\",\"quote_loc\":\"turn 006\",\"claim_type\":\"experience\",\"stance\":\"neutral\",\"level_referred\":\"project\",\"time_frames\":[\"current\"],\"groups\":[\"unspecified\"],\"actors\":[],\"programmes_laws\":[],\"figures\":[],\"is_solution\":false,\"flags\":[]}\n{\"schema\":\"veriqualtool-1\",\"record_type\":\"finding\",\"interview_id\":\"IT-XX\",\"country\":\"IT\",\"finding_id\":\"IT-XX-Q2-02\",\"unit\":\"2\",\"subq\":\"Q2\",\"finding\":\"Second distinct material named in the same passage: a personal bibliographic database built during the work.\",\"quote\":\"E poi una banca dati bibliografica che mi sono costruito io, negli anni.\",\"quote_en\":\"And then a bibliographic database that I built myself, over the years.\",\"quote_loc\":\"turn 006\",\"claim_type\":\"experience\",\"stance\":\"neutral\",\"level_referred\":\"individual\",\"time_frames\":[\"past\",\"current\"],\"groups\":[\"unspecified\"],\"actors\":[],\"programmes_laws\":[],\"figures\":[],\"is_solution\":false,\"flags\":[\"tool_named\"]}\n{\"schema\":\"veriqualtool-1\",\"record_type\":\"finding\",\"interview_id\":\"IT-XX\",\"country\":\"IT\",\"finding_id\":\"IT-XX-Q5-01\",\"unit\":\"5\",\"subq\":\"Q5\",\"finding\":\"Describes the library's permission regime for photographs as the main obstacle to publishing reproductions.\",\"quote\":\"Il problema non è fotografare, è che poi non posso pubblicare le immagini senza il permesso della biblioteca.\",\"quote_en\":\"The problem is not taking the photographs, it is that I then cannot publish the images without the library's permission.\",\"quote_loc\":\"turn 019\",\"claim_type\":\"experience\",\"stance\":\"negative\",\"level_referred\":\"institution\",\"time_frames\":[\"current\"],\"groups\":[\"librarians_archivists\"],\"actors\":[],\"programmes_laws\":[],\"figures\":[],\"is_solution\":false,\"flags\":[]}\n{\"schema\":\"veriqualtool-1\",\"record_type\":\"finding\",\"interview_id\":\"IT-XX\",\"country\":\"IT\",\"finding_id\":\"IT-XX-Q8-01\",\"unit\":\"8\",\"subq\":\"Q8\",\"finding\":\"Rejects the word 'data' for philological work, reserving it for quantitative material.\",\"quote\":\"Per me dati sono numeri, quello che faccio io non sono dati, sono testi.\",\"quote_en\":\"For me data are numbers; what I do is not data, it is texts.\",\"quote_loc\":\"turn 042\",\"claim_type\":\"opinion\",\"stance\":\"negative\",\"level_referred\":\"discipline\",\"time_frames\":[\"unspecified\"],\"groups\":[\"unspecified\"],\"actors\":[],\"programmes_laws\":[],\"figures\":[],\"is_solution\":false,\"flags\":[]}\n{\"schema\":\"veriqualtool-1\",\"record_type\":\"note\",\"interview_id\":\"IT-XX\",\"note_type\":\"outside_guide\",\"subq\":\"general\",\"note\":\"Spoke at length about departmental hiring; relevant to their situation but to no question in this guide.\",\"quote\":\"\",\"quote_en\":\"\",\"quote_loc\":\"\"}"
+ }
+}

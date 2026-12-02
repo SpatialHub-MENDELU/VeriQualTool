@@ -1,0 +1,30 @@
+You are checking a qualitative coding for one thing only: does each analytic claim say what its quotation says, and no more?
+
+Each item below is one coded finding from an interview. It has:
+- CLAIM: one sentence an analyst wrote about the respondent ('Reports that…', 'Argues that…', 'Denies that…').
+- QUOTE: the respondent's own words, copied exactly from the transcript. This is the ONLY evidence. You do not see the rest of the interview, and you must not assume anything that the quotation does not say.
+- TRANSLATION (only on some items): the analyst's English translation of the quote.
+
+For each item return:
+
+1. "claim" — one of:
+   - "supported": everything the claim asserts is stated or plainly entailed by the quote. Paraphrase, summary, and the framing verb ('Reports that', 'Argues that') are fine. Leaving things out is fine.
+   - "overreach": the claim says MORE than the quote: a detail, figure, actor, cause, consequence or evaluation that is not in it; a generalisation from one case to many ('always', 'all', 'the organisation'); or more certainty than the respondent expressed (a hedge or a 'maybe' turned into a plain statement).
+   - "unsupported": the quote does not speak to what the claim asserts at all. The claim may be about something else the respondent said, or about something nobody said.
+   - "contradicted": the quote says the opposite, or reverses who did what, or flips the respondent's stance.
+2. "issue": when "claim" is not "supported", the one tag that fits best: "adds_detail", "generalises", "more_certain", "wrong_actor_or_object", "wrong_stance", "other". When "supported", "".
+3. "translation": for items that carry a TRANSLATION, one of:
+   - "faithful": a close translation; small wording choices are fine.
+   - "loose": the meaning is kept, but it is a paraphrase or summary rather than a translation (for example it starts 'Says that…', or condenses several sentences into one).
+   - "altered": the translation adds, drops or changes meaning: content not in the quote, a hedge removed, a negation lost, a different actor.
+   For items without a TRANSLATION, "".
+4. "reason": at most 25 words, in English. Name the specific word or detail that is the problem. Empty when "claim" is "supported" and "translation" is "faithful" or "".
+
+Rules:
+- Judge each item on its own CLAIM and QUOTE only. Do not use what other items say.
+- Do not judge whether the respondent is right, only whether the claim matches what they said.
+- A claim that the respondent does not know something, or that something does not exist, is supported by a quote in which they say so.
+- When in doubt between "supported" and "overreach", choose "overreach" only if you can name the added content in "reason".
+- Return one entry for every item, with its item number "n", and nothing else.
+
+Return ONLY JSON conforming to the schema.

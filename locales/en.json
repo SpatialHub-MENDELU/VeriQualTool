@@ -1,0 +1,154 @@
+{
+  "_comment": "The reference pack. Every message here reproduces, byte for byte, the English literal it replaced in report.py or synthesize.py — selfcheck asserts it. Two exceptions are marked _changed below. Any other pack falls back to this one key by key, so a translation can land a section at a time.",
+  "locale": "en",
+  "plural_rule": "one_other",
+
+  "numbers": {
+    "_comment": "Small numbers spelled out, for prose that reads badly with a digit ('the four thematic units'). Above the table, the digit is used.",
+    "0": "no", "1": "one", "2": "two", "3": "three", "4": "four", "5": "five",
+    "6": "six", "7": "seven", "8": "eight", "9": "nine", "10": "ten",
+    "11": "eleven", "12": "twelve"
+  },
+
+  "countries": {
+    "CZ": "Czechia", "PL": "Poland", "HU": "Hungary", "SK": "Slovakia",
+    "AT": "Austria", "DE": "Germany", "UA": "Ukraine", "NO": "Norway"
+  },
+
+  "languages": {
+    "cs": "Czech", "pl": "Polish", "hu": "Hungarian", "sk": "Slovak",
+    "en": "English", "de": "German", "uk": "Ukrainian", "other": "source text"
+  },
+
+  "messages": {
+
+    "_section": "Verification status. DISPLAY text only — `verification_code` carries the machine token beside it, and stage 4 reads that. Translating these cannot change what is admissible.",
+    "verification.verified": "verified — respondent turn",
+    "verification.verified_redacted": "verified — respondent turn, anonymised",
+    "verification.interviewer_turn": "⚠ INTERVIEWER TURN — not data",
+    "verification.not_found": "⚠ NOT IN TRANSCRIPT — no evidence",
+    "verification.no_transcript": "unchecked — no transcript supplied",
+
+    "_section_report": "Stage 3, the per-interview report.",
+    "report.header": "Coded file: $coded    |    Transcript: $transcript    |    Generated: $generated",
+    "report.transcript.not_provided": "NOT PROVIDED",
+    "report.legend.checked": "Every quotation below was located in the transcript by this script and is reproduced exactly as it stands there; the turn number is where it was actually found, not where the model said it was. Of $findings findings, $verified were verified against a respondent turn, $interviewer_turn matched only an interviewer turn, and $not_found could not be found in the transcript at all. Findings in the last two categories are marked in red and must not be cited.",
+    "report.legend.unchecked": "NO TRANSCRIPT WAS SUPPLIED for this interview, so no quotation on this page has been checked against a source. Every quote below is the model's own reproduction. Re-run with --transcripts before using any of this as evidence.",
+
+    "report.profile.missing": "No profile record in this file.",
+    "report.profile.heading": "Profile",
+    "report.profile.interview": "Interview",
+    "report.profile.country": "Country",
+    "report.profile.transcript_lang": "Transcript language",
+    "report.profile.position": "Position",
+    "report.profile.years": "Years of experience",
+    "report.profile.work_share": "Share of work on $topic",
+    "report.profile.consent_recording": "Consent — recording",
+    "report.profile.consent_quotation": "Consent — quotation",
+    "report.profile.quality": "Transcript quality",
+    "report.profile.settings_derivation": "Settings derivation",
+    "report.profile.not_stated": "not stated",
+    "report.profile.unsure": "⚠ Settings the model was unsure of: $items. Confirm these before the values are used in cross-country comparison.",
+
+    "report.finding.solution": "   [proposed or applied solution]",
+    "report.finding.not_found": "⚠ QUOTE NOT IN TRANSCRIPT — this finding has no verifiable evidence behind it and must not be cited. The model's text is shown below for inspection only.",
+    "report.finding.interviewer_turn": "⚠ INTERVIEWER TURN — this passage occurs in turn $turn spoken by $speaker, not by the respondent. Only respondent turns are data.",
+    "report.finding.redacted": "   [anonymised — bracketed spans replace identifying detail present in the transcript]",
+    "report.loc.turn": "turn $turn",
+    "report.loc.not_located": "not located",
+    "report.meta.claim": "claim",
+    "report.meta.stance": "stance",
+    "report.meta.level": "level",
+    "report.meta.time": "time",
+    "report.meta.groups": "groups",
+    "report.meta.actors": "actors",
+    "report.meta.programmes_laws": "programmes/laws",
+    "report.meta.figures": "figures",
+    "report.meta.flags": "flags",
+    "report.coverage.findings": {
+      "one": "$n finding(s) with verified evidence",
+      "other": "$n finding(s) with verified evidence"
+    },
+    "report.coverage": "Coverage: $level ($findings$excluded).",
+    "report.coverage.excluded": "; $n excluded, see below",
+    "report.not_raised": "Not raised in this interview. No answer is inferred from surrounding material.",
+
+    "report.notes.heading": "Notes for the research team",
+    "report.notes.lead": "Evasions, institutional constraints, claims needing documentary verification, follow-up questions, passages needing a native-speaker check, and material falling outside the $sections thematic $section_nouns.",
+    "report.integrity.heading": "File integrity",
+    "report.integrity.error": "ERROR  $msg",
+    "report.integrity.warn": "WARN  $msg",
+
+    "_section_results": "Stage 4, the Results section.",
+    "results.heading": "Results",
+    "results.header": "Source: $source    |    Grouping model: $model    |    Generated: $generated",
+    "results.interviews": {"one": "$n expert interview", "other": "$n expert interviews"},
+    "results.intro": "This synthesis draws on $interviews conducted in $site for the project $project. The material is coded against the $sections thematic $section_nouns of the interview guide and their $code_count sub-questions. For each sub-question, respondents are grouped by the substance of what they said, with exact counts and qualitative descriptors in the text. Representative quotations are reproduced verbatim in English translation, with the original $source_language beneath, and are attributed by interview identifier and transcript turn. The full list of respondents behind each grouping is given in the Notes.",
+    "results.intro_flat": "This synthesis draws on $interviews conducted in $site for the project $project. The material is coded against the $code_count questions of the interview guide. For each question, respondents are grouped by the substance of what they said, with exact counts and qualitative descriptors in the text. Representative quotations are reproduced verbatim in English translation, with the original $source_language beneath, and are attributed by interview identifier and transcript turn. The full list of respondents behind each grouping is given in the Notes.",
+    "results.site.unknown": "the field",
+    "list.join": "$head and $last",
+    "results.unverified": {
+      "one": "⚠ EVIDENCE NOT VERIFIED. $n finding in this synthesis was never checked against a source transcript, because the coded material was processed without one. The quotations below are the coding model's own reproductions: it is not known whether they occur in the interviews, or whether they were spoken by the respondent rather than the interviewer. Counts remain exact, but nothing here should be quoted or cited until report.py has been re-run with --transcripts.",
+      "other": "⚠ EVIDENCE NOT VERIFIED. $n findings in this synthesis were never checked against a source transcript, because the coded material was processed without one. The quotations below are the coding model's own reproductions: it is not known whether they occur in the interviews, or whether they were spoken by the respondent rather than the interviewer. Counts remain exact, but nothing here should be quoted or cited until report.py has been re-run with --transcripts."
+    },
+    "results.left_out": {
+      "one": "⚠ ONE INTERVIEW IS MISSING. The coding of $ids did not finish (a call to the model failed), so it is in none of the counts below, which cover $total. Re-run the coding for it before citing these results.",
+      "other": "⚠ $n INTERVIEWS ARE MISSING. The coding of $ids did not finish (a call to the model failed), so they are in none of the counts below, which cover $total. Re-run the coding for them before citing these results."
+    },
+    "results.verified_note": "All counts are computed directly from the coded data, not written by a language model. Every quotation reproduced here was located in the source transcript and confirmed to fall inside a respondent turn; material that failed either check is excluded from this section and accounted for in Appendix C.",
+
+    "results.none_addressed": "None of the $total respondents addressed this sub-question. No position is inferred from adjacent material.",
+    "results.group.other": "Other / mixed responses",
+    "results.group.single": "One respondent ($id) took this position.",
+    "results.group.several": "$phrase respondents took this position.",
+    "results.coverage": "Coverage: $n of $total respondents spoke to this sub-question$silent.",
+    "results.coverage.silent": "; it was not raised with $n",
+
+    "results.notes.heading": "Notes",
+    "results.notes.lead": "Each note lists every respondent in the corresponding grouping above.",
+
+    "results.appendix_a.heading": "Appendix A: Proposed and applied solutions",
+    "results.appendix_a.lead": "Every finding coded as proposing a change, recommending an action, or describing a measure adopted in response to a stated problem. Listed by sub-question, counted from the coded data with no model involvement.",
+    "results.appendix_a.none": "No finding in the corpus was coded as a solution.",
+    "results.appendix_b.heading": "Appendix B: Coverage and coding profile",
+    "results.appendix_b.lead": "Counted from the coded data. Coverage follows the project rule: $rule.",
+    "results.appendix_b.coverage_heading": "Coverage by sub-question",
+    "results.appendix_b.by_unit": "$field by $section_noun",
+    "results.appendix_c.heading": "Appendix C: Evidence audit",
+    "results.appendix_c.unchecked": "The Results section above rests on $findings drawn from $interviews, none of which was checked against a source transcript. No claim of verification is made for any quotation in this document.",
+    "results.appendix_c.checked": "The Results section above rests on $findings drawn from $interviews. Each one carries a quotation that was located in the source transcript by automated search and confirmed to fall inside a respondent turn.",
+    "results.findings": {"one": "$n coded finding", "other": "$n coded findings"},
+    "results.plain_interviews": {"one": "$n interview", "other": "$n interviews"},
+    "results.excluded.heading": "Findings excluded from the Results section:",
+    "results.excluded.item": "$n — $state",
+    "results.excluded.note": "A finding whose quotation could not be found in the transcript has no evidence behind it. A finding whose quotation appears only in an interviewer turn reproduces the interviewer's framing rather than the respondent's position. Neither is admissible, and neither is counted anywhere in the Results text. They are listed in the stage-3 workbook for inspection.",
+    "results.excluded.none": "No finding was excluded: every quotation in the corpus was located in its transcript inside a respondent turn.",
+    "results.respondents.heading": "Respondents",
+
+    "_section_tables": "Table headers in the Results appendices. Workbook column names are NOT here: those are the contract stage 4 reads by name, and stay English.",
+    "table.subquestion": "Sub-question",
+    "table.topic": "Topic",
+    "table.respondents": "Respondents",
+    "table.not_raised_with": "Not raised with",
+    "table.findings": "Findings",
+    "table.corpus_coverage": "Corpus coverage",
+    "table.total": "Total",
+    "table.unit": "$Section_noun $id",
+    "table.all_units": "All $section_nouns",
+    "field.stance": "Stance",
+    "field.claim_type": "Claim type",
+    "field.level_referred": "Level referred to",
+
+    "_section_quantifiers": "The WORDS of the quantifier scale. The cuts (0.85 / 0.60 / 0.40 / 0.20 / 0.08) are fixed in code and are not translatable: if a study could move them, two corpora could describe the same ratio differently and nothing would compare across studies.",
+    "quantifier.one": "one",
+    "quantifier.two": "two",
+    "quantifier.nearly_all": "nearly all",
+    "quantifier.most": "most",
+    "quantifier.about_half": "about half",
+    "quantifier.several": "several",
+    "quantifier.a_few": "a few",
+    "quantifier.a_small_number": "a small number",
+    "quantifier.all": "all $n",
+    "quantifier.phrase": "$word ($n of $base)"
+  }
+}
